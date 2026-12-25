@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="cbt-library" content="1.1">
-    <title>CBT Biblioteca Digital V3.0 R1</title>
+    <title>CBT Biblioteca Digital V3.0 R2</title>
     <style>
         /* Interface responsiva: madeira escura, lombadas e estantes. */
         :root {
@@ -343,9 +343,9 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
 </head>
 <body>
     <header class="topbar compact-bar">
-        <div class="brand" title="CBT Biblioteca Digital V3.0 R1">
+        <div class="brand" title="CBT Biblioteca Digital V3.0 R2">
             <div class="brand-mark" data-icon="library"></div>
-            <div><b>CBT Biblioteca Digital</b><small>CBT TECNOLOGIA · V3.0 R1</small></div>
+            <div><b>CBT Biblioteca Digital</b><small>CBT TECNOLOGIA · V3.0 R2</small></div>
         </div>
         <nav class="actions main-actions" aria-label="Gerenciar biblioteca">
             <button id="importBtn" class="primary icononly" title="Incluir livros" aria-label="Incluir livros" data-icon="plus"></button>
@@ -1036,16 +1036,66 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             }
             return out;
         }
-        async function graphItem(id){
-            return graph(itemPath(id)+'?$select=id,name,size,file,folder,eTag,@microsoft.graph.downloadUrl');
+        function graphDownloadLink(item){
+            // Graph usa a primeira anotação; a API OneDrive pode usar a forma histórica.
+            for(const value of [item?.['@microsoft.graph.downloadUrl'],item?.['@content.downloadUrl'],
+                item?.['content.downloadUrl'],item?.content?.downloadUrl]){
+                if(typeof value!=='string'||!value)continue;
+                try{const u=new URL(value);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href;}catch{}
+            }
+            return '';
         }
-        async function graphBlob(id){
-            const item=await graphItem(id),link=item['@microsoft.graph.downloadUrl'];
-            if(!link||new URL(link).protocol!=='https:')throw Error('O OneDrive não disponibilizou o arquivo solicitado.');
-            // A URL temporária é fornecida pela Microsoft. Nunca enviar o bearer ao CDN.
-            const res=await fetch(link,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
-            if(!res.ok)throw Error('Falha ao baixar arquivo do OneDrive (HTTP '+res.status+').');
-            return res.blob();
+        async function graphBlob(id,parent=null){
+            const base=itemPath(id);
+            // Formato exato da consulta Microsoft Learn para aplicativos JavaScript.
+            // Alternativas para diferenças na projeção OData do OneDrive pessoal.
+            const paths=[base+'?select=id,@microsoft.graph.downloadUrl',base,
+                base+'?$select=id,content.downloadUrl',base+'?$select=id,@microsoft.graph.downloadUrl'];
+            const seen=new Set();
+            let metadata=0,downloadError='',lastHTTP='',foundLink=false;
+            async function retrieve(item){
+                const link=graphDownloadLink(item);
+                if(!link)return null;
+                foundLink=true;
+                if(seen.has(link))return null;
+                seen.add(link);
+                try{
+                    // URL temporária e pré-autenticada: não enviar o token Graph ao CDN.
+                    const res=await fetch(link,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+                    if(!res.ok){downloadError='HTTP '+res.status;return null;}
+                    return await res.blob();
+                }catch{downloadError='conexão de download bloqueada ou interrompida';return null;}
+            }
+            for(const path of paths){
+                try{
+                    const item=await graph(path);metadata++;
+                    const blob=await retrieve(item);if(blob)return blob;
+                }catch(e){
+                    lastHTTP=e.status?'HTTP '+e.status:'consulta indisponível';
+                    if(e.status===401||e.status===403)throw Error('A Microsoft recusou o acesso ao arquivo ('+lastHTTP+'). Reconecte o OneDrive.');
+                }
+            }
+            // Alguns servidores só devolvem a anotação na listagem da pasta.
+            // Consultar apenas o pai conhecido do arquivo; não gravar URLs temporárias.
+            if(parent){
+                const folder=itemPath(parent)+'/children';
+                for(const query of ['?select=id,@microsoft.graph.downloadUrl&$top=200',
+                    '?$select=id,content.downloadUrl&$top=200','']){
+                    let next=folder+query;
+                    try{
+                        while(next){
+                            const page=await graph(next);metadata++;
+                            if(!Array.isArray(page?.value))break;
+                            const item=page.value.find(f=>f.id===id);
+                            if(item){const blob=await retrieve(item);if(blob)return blob;break;}
+                            next=page['@odata.nextLink']||'';
+                        }
+                    }catch(e){lastHTTP=e.status?'HTTP '+e.status:'consulta indisponível';}
+                }
+            }
+            if(foundLink)throw Error('O endereço temporário foi obtido, mas o download falhou ('+(downloadError||lastHTTP||'resposta indisponível')+'). Atualize BLBTA e tente novamente.');
+            if(metadata)throw Error('O OneDrive retornou os dados do arquivo, mas não forneceu um endereço HTTPS de download (após consultas alternativas). Verifique se o livro abre no próprio OneDrive.');
+            throw Error('Não foi possível consultar o arquivo no OneDrive ('+(lastHTTP||'sem resposta')+'). Atualize BLBTA e tente novamente.');
         }
         async function graphUpload(parent,name,blob,existing=null,etag=null,conflict='rename'){
             if(!(blob instanceof Blob)||!blob.size)throw Error('O arquivo está vazio.');
@@ -1107,7 +1157,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             const info=(children||await graphChildren(cloud.root.id)).find(f=>f.name.toUpperCase()===CLOUD_CATALOG.toUpperCase());
             if(!info)return {item:null,state:emptyCatalog()};
             if(!info.file)throw Error(CLOUD_CATALOG+' não é um arquivo. Nenhuma alteração realizada.');
-            const blob=await graphBlob(info.id);
+            const blob=await graphBlob(info.id,cloud.root.id);
             let parsed;try{parsed=JSON.parse(await blob.text());}catch{throw Error(CLOUD_CATALOG+' não é um JSON válido; nada será sobrescrito.');}
             const state=decodeCatalog(parsed);
             return {item:info,state};
@@ -1143,7 +1193,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                 for(const f of children){
                     if(f.folder){await walk(f.id,path+'/'+f.name,top||f.name);continue;}
                     if(!f.file||!formatOf(f.name)||/^cbt_(?:library|html_editor)/i.test(f.name))continue;
-                    found.push({id:f.id,cloud:true,cloudETag:f.eTag||'',size:Number(f.size)||0,
+                    found.push({id:f.id,cloud:true,cloudParent:id,cloudETag:f.eTag||'',size:Number(f.size)||0,
                         name:f.name,format:formatOf(f.name),title:baseName(f.name),author:'',category:top||'',cover:'',autoCover:'',
                         sourcePath:'OneDrive/'+path+'/'+f.name,added:Date.parse(f.createdDateTime)||Date.now(),lastRead:0,
                         position:0,scroll:0,percent:0,zoom:1});
@@ -1230,7 +1280,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                     const result=await graphUpload(cloud.root.id,book.name,book.blob,
                         previous?.id||null,previous?.cloudETag||null);
                     book.id=result.id;book.name=result.name||book.name;book.size=Number(result.size)||book.blob.size;
-                    book.cloud=true;book.cloudETag=result.eTag||'';
+                    book.cloud=true;book.cloudParent=previous?.cloudParent||cloud.root.id;book.cloudETag=result.eTag||'';
                     book.sourcePath=previous?.sourcePath||'OneDrive/'+cloud.path+'/'+book.name;
                     delete book.blob;
                 }
@@ -1274,7 +1324,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         const bookSize=b=>Number(b?.blob?.size??b?.size)||0;
         async function getBookBlob(book){
             if(book.blob instanceof Blob)return book.blob;
-            if(cloud.active&&book.cloud)return graphBlob(book.id);
+            if(cloud.active&&book.cloud)return graphBlob(book.id,book.cloudParent);
             throw Error('Arquivo indisponível. Conecte o OneDrive e atualize BLBTA.');
         }
         function cloudCanSwitch(){
