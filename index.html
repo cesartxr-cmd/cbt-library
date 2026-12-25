@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="cbt-library" content="1.1">
-    <title>CBT Biblioteca Digital V3.0</title>
+    <title>CBT Biblioteca Digital V3.0 R1</title>
     <style>
         /* Interface responsiva: madeira escura, lombadas e estantes. */
         :root {
@@ -343,9 +343,9 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
 </head>
 <body>
     <header class="topbar compact-bar">
-        <div class="brand" title="CBT Biblioteca Digital V3.0">
+        <div class="brand" title="CBT Biblioteca Digital V3.0 R1">
             <div class="brand-mark" data-icon="library"></div>
-            <div><b>CBT Biblioteca Digital</b><small>CBT TECNOLOGIA · V3.0</small></div>
+            <div><b>CBT Biblioteca Digital</b><small>CBT TECNOLOGIA · V3.0 R1</small></div>
         </div>
         <nav class="actions main-actions" aria-label="Gerenciar biblioteca">
             <button id="importBtn" class="primary icononly" title="Incluir livros" aria-label="Incluir livros" data-icon="plus"></button>
@@ -576,11 +576,15 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         <label>ID do aplicativo Microsoft (cliente)
             <input id="cloudClient" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
         </label>
+        <label>Caminho da pasta no OneDrive (relativo a Meus arquivos)
+            <input id="cloudPath" value="BLBTA" placeholder="BLBTA ou Documentos/BLBTA" autocomplete="off" spellcheck="false">
+        </label>
         <label>URI de redirecionamento (cadastrar exatamente esta URL)
             <input id="cloudRedirect" readonly>
         </label>
         <div class="dlg-actions">
             <button id="cloudLogin" class="primary" type="button"><span data-icon="cloud"></span> Conectar OneDrive</button>
+            <button id="cloudRetry" type="button" hidden>Localizar BLBTA novamente</button>
             <button id="cloudDisconnect" type="button" hidden>Voltar ao modo local</button>
             <button id="cloudRecover" type="button" hidden>Reincluir livros excluídos</button>
             <button id="cloudClose" type="button">Fechar</button>
@@ -923,8 +927,8 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         const CLOUD_ROOT='BLBTA', CLOUD_CATALOG='CATAL.json', CLOUD_SCHEMA='CBT Library Cloud 3', GRAPH='https://graph.microsoft.com/v1.0';
         const AUTH='https://login.microsoftonline.com/consumers/oauth2/v2.0';
         const SCOPE='https://graph.microsoft.com/Files.ReadWrite offline_access';
-        const CLOUD_CONFIG='cbt.cloud.client_id.v3', CLOUD_PENDING='cbt.cloud.pkce.v3';
-        const cloud={active:false,root:null,token:'',refresh:'',expires:0,client:'',renewing:null,queue:Promise.resolve(),pending:0,catalog:null,knownShelves:[],epoch:0};
+        const CLOUD_CONFIG='cbt.cloud.client_id.v3', CLOUD_PENDING='cbt.cloud.pkce.v3', CLOUD_PATH='cbt.cloud.path.v3';
+        const cloud={active:false,root:null,token:'',refresh:'',expires:0,client:'',renewing:null,queue:Promise.resolve(),pending:0,catalog:null,knownShelves:[],epoch:0,path:CLOUD_ROOT,discovering:false};
         const redirectURI=()=>location.origin+location.pathname;
         const cloudHosted=()=>location.protocol==='https:'||(location.protocol==='http:'&&location.hostname==='localhost');
         const cloudId=s=>/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(s);
@@ -937,6 +941,8 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             $('cloudLabel').textContent=cloud.active?'BLBTA':'OneDrive';
             $('cloudBtn').title=cloud.active?'OneDrive · BLBTA conectado':'Conectar OneDrive';
             $('cloudSync').hidden=!cloud.active;
+            $('cloudRetry').hidden=cloud.active||!cloud.token;
+            $('cloudPath').disabled=cloud.active||cloud.discovering;
             $('cloudDisconnect').hidden=!cloud.active;
             $('cloudRecover').hidden=!cloud.active;
             $('cloudLogin').hidden=cloud.active;
@@ -947,16 +953,23 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         }
         function cloudReadSetting(key){try{return localStorage.getItem(key)||'';}catch{return '';}}
         function cloudWriteSetting(key,value){try{localStorage.setItem(key,value);}catch{}}
+        function validateCloudPath(input){
+            const parts=String(input||CLOUD_ROOT).trim().replace(/\\/g,'/').split('/').map(part=>part.trim()).filter(Boolean);
+            if(!parts.length||parts.some(p=>p==='.'||p==='..'||/[<>:"|?*\x00-\x1f]/.test(p))||parts.at(-1).toLocaleUpperCase('pt-BR')!==CLOUD_ROOT)
+                throw Error('Informe o caminho relativo até a pasta BLBTA, por exemplo BLBTA ou Documentos/BLBTA.');
+            return parts.join('/');
+        }
         async function cloudLogin(){
             const client=$('cloudClient').value.trim();
+            const path=validateCloudPath($('cloudPath').value);
             if(!cloudHosted()||!globalThis.crypto?.subtle)throw Error('A autenticação requer uma página HTTPS (ou localhost para teste). Consulte a configuração.');
             if(!cloudId(client))throw Error('Informe o ID de aplicativo (cliente) registrado no portal Microsoft Entra.');
             const verifier=base64url(crypto.getRandomValues(new Uint8Array(48)));
             const state=base64url(crypto.getRandomValues(new Uint8Array(24)));
             const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
             const redirect=redirectURI();
-            sessionStorage.setItem(CLOUD_PENDING,JSON.stringify({client,verifier,state,redirect,created:Date.now()}));
-            cloudWriteSetting(CLOUD_CONFIG,client);
+            sessionStorage.setItem(CLOUD_PENDING,JSON.stringify({client,verifier,state,redirect,path,created:Date.now()}));
+            cloudWriteSetting(CLOUD_CONFIG,client);cloudWriteSetting(CLOUD_PATH,path);
             const params=new URLSearchParams({client_id:client,response_type:'code',redirect_uri:redirect,response_mode:'query',
                 scope:SCOPE,state,code_challenge:challenge,code_challenge_method:'S256',prompt:'select_account'});
             location.assign(AUTH+'/authorize?'+params);
@@ -996,7 +1009,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                 if(res.status===404&&missing)return null;
                 if(!res.ok){
                     const data=await res.json().catch(()=>({}));
-                    const error=Error((data.error?.message||'Falha Microsoft Graph: HTTP '+res.status).slice(0,350));
+                    const error=Error('HTTP '+res.status+(data.error?.code?' · '+data.error.code:'')+' · '+(data.error?.message||'Falha Microsoft Graph').slice(0,280));
                     error.status=res.status;throw error;
                 }
                 return res.status===204?null:await res.json();
@@ -1007,9 +1020,17 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         const childPath=(parent,name)=>itemPath(parent)+':/'+encodeURIComponent(name);
         async function graphChildren(id){
             const out=[];
-            let next=itemPath(id)+'/children?$select=id,name,size,file,folder,eTag,createdDateTime,lastModifiedDateTime&$top=200';
+            const base=id?itemPath(id)+'/children':'/me/drive/root/children';
+            let next=base+'?$select=id,name,size,file,folder,eTag,createdDateTime,lastModifiedDateTime,remoteItem&$top=200';
+            let first=true;
             while(next){
-                const page=await graph(next);
+                let page;
+                try{page=await graph(next);}catch(e){
+                    // Algumas contas pessoais não aceitam todos os parâmetros OData.
+                    if(first&&[400,404].includes(e.status))page=await graph(base);
+                    else throw e;
+                }
+                first=false;
                 if(!Array.isArray(page?.value))throw Error('Listagem incompleta no OneDrive.');
                 out.push(...page.value);next=page['@odata.nextLink']||'';
             }
@@ -1081,12 +1102,14 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             return {records,shelves:[...new Set(value.shelves.filter(s=>typeof s==='string'&&s.trim()&&s!=='__none__').map(s=>s.slice(0,2048)))]};
         }
         function emptyCatalog(){return {records:new Map(),shelves:[]};}
-        async function readCatalog(){
-            const info=await graph(childPath(cloud.root.id,CLOUD_CATALOG),{missing:true});
+        async function readCatalog(children=null){
+            // Localiza o catálogo pelo ID retornado pela listagem, sem depender de URL por caminho.
+            const info=(children||await graphChildren(cloud.root.id)).find(f=>f.name.toUpperCase()===CLOUD_CATALOG.toUpperCase());
             if(!info)return {item:null,state:emptyCatalog()};
             if(!info.file)throw Error(CLOUD_CATALOG+' não é um arquivo. Nenhuma alteração realizada.');
             const blob=await graphBlob(info.id);
-            const state=decodeCatalog(JSON.parse(await blob.text()));
+            let parsed;try{parsed=JSON.parse(await blob.text());}catch{throw Error(CLOUD_CATALOG+' não é um JSON válido; nada será sobrescrito.');}
+            const state=decodeCatalog(parsed);
             return {item:info,state};
         }
         async function alterCatalog(change){
@@ -1111,11 +1134,13 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             cloud.queue=work.catch(()=>{});
             return work.finally(()=>cloud.pending--);
         }
-        async function scanCloud(root){
+        async function scanCloud(root,rootChildren=null){
             const found=[],seen=new Set();
-            const walk=async(id,path,top)=>{
+            const walk=async(id,path,top,initial=null)=>{
                 if(seen.has(id))return;seen.add(id);
-                for(const f of await graphChildren(id)){
+                let children;
+                try{children=initial||await graphChildren(id);}catch(e){throw Error('Falha ao listar '+path+' — '+e.message);}
+                for(const f of children){
                     if(f.folder){await walk(f.id,path+'/'+f.name,top||f.name);continue;}
                     if(!f.file||!formatOf(f.name)||/^cbt_(?:library|html_editor)/i.test(f.name))continue;
                     found.push({id:f.id,cloud:true,cloudETag:f.eTag||'',size:Number(f.size)||0,
@@ -1124,18 +1149,36 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                         position:0,scroll:0,percent:0,zoom:1});
                 }
             };
-            await walk(root.id,CLOUD_ROOT,'');
+            await walk(root.id,cloud.path,'',rootChildren);
             return found;
         }
         function mergeCloudCatalog(list,state){
             return list.filter(b=>!state.records.get(b.id)?.hidden).map(b=>({...b,...(state.records.get(b.id)||{})}));
         }
+        async function locateCloudRoot(){
+            const parts=validateCloudPath(cloud.path).split('/');
+            let root=null,children;
+            try{children=await graphChildren(null);}catch(e){
+                throw Error('Login autorizado, mas não foi possível consultar a raiz de Meus arquivos. Confira se esta conta possui OneDrive pessoal ativo. '+e.message);
+            }
+            for(const part of parts){
+                const hit=children.find(f=>f.name.localeCompare(part,'pt-BR',{sensitivity:'base'})===0);
+                if(!hit){
+                    const names=children.filter(f=>f.folder||f.remoteItem?.folder).map(f=>f.name).slice(0,35);
+                    throw Error('Pasta "'+part+'" não localizada em '+(root?.name||'Meus arquivos')+'. Pastas encontradas: '+(names.join(', ')||'(nenhuma)')+'. Confira o caminho e a conta.');
+                }
+                if(!hit.folder)throw Error('"'+part+'" não é uma pasta acessível diretamente no seu OneDrive pessoal.');
+                root=hit;
+                try{children=await graphChildren(root.id);}catch(e){throw Error('Pasta "'+part+'" localizada, mas não foi possível listar seu conteúdo. '+e.message);}
+            }
+            return {root,children};
+        }
         async function cloudSnapshot(){
-            const root=await graph('/me/drive/root:/'+CLOUD_ROOT);
-            if(!root.folder)throw Error('BLBTA não é uma pasta na raiz do seu OneDrive.');
+            const {root,children}=await locateCloudRoot();
             cloud.root=root;
-            const {state}=await readCatalog();
-            return {list:mergeCloudCatalog(await scanCloud(root),state),state};
+            let state;
+            try{({state}=await readCatalog(children));}catch(e){throw Error('BLBTA encontrada; falha ao ler '+CLOUD_CATALOG+': '+e.message);}
+            return {list:mergeCloudCatalog(await scanCloud(root,children),state),state};
         }
         function applyCloudSnapshot(snap){
             books=snap.list;shelfNames=[...snap.state.shelves];cloud.knownShelves=[...shelfNames];
@@ -1149,16 +1192,17 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             finally{if(!quiet)busy('');}
         }
         async function cloudAfterLogin(){
-            busy('Conectando ao OneDrive pessoal…');
+            if(cloud.discovering)return;
+            cloud.discovering=true;cloudUI();busy('Localizando a pasta BLBTA…');
             try{
                 const snap=await cloudSnapshot();
                 cloud.active=true;cloud.epoch++;applyCloudSnapshot(snap);
                 toast('OneDrive conectado · '+books.length+' livros em BLBTA.');
             }catch(e){
-                cloud.active=false;cloud.token=cloud.refresh='';cloud.root=null;
+                cloud.active=false;cloud.root=null;
                 cloudUI();cloudMessage('A conexão não foi concluída: '+e.message,true);
-                $('cloudDialog').showModal();
-            }finally{busy('');}
+                if(!$('cloudDialog').open)$('cloudDialog').showModal();
+            }finally{cloud.discovering=false;cloudUI();busy('');}
         }
         async function cloudResumeAuth(){
             const query=new URLSearchParams(location.search);
@@ -1171,7 +1215,8 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                     Date.now()-pending.created>900000||!cloudId(pending.client))throw Error('Sessão de login inválida ou expirada. Inicie a conexão novamente.');
                 if(query.has('error'))throw Error(query.get('error_description')||'Login cancelado.');
                 if(!query.get('code'))throw Error('A Microsoft não retornou o código de autorização.');
-                cloud.client=pending.client;
+                cloud.client=pending.client;cloud.path=validateCloudPath(pending.path||cloudReadSetting(CLOUD_PATH)||CLOUD_ROOT);
+                $('cloudPath').value=cloud.path;
                 await cloudToken({client_id:pending.client,grant_type:'authorization_code',code:query.get('code'),
                     redirect_uri:pending.redirect,code_verifier:pending.verifier,scope:SCOPE});
                 await cloudAfterLogin();
@@ -1186,7 +1231,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                         previous?.id||null,previous?.cloudETag||null);
                     book.id=result.id;book.name=result.name||book.name;book.size=Number(result.size)||book.blob.size;
                     book.cloud=true;book.cloudETag=result.eTag||'';
-                    book.sourcePath=previous?.sourcePath||'OneDrive/'+CLOUD_ROOT+'/'+book.name;
+                    book.sourcePath=previous?.sourcePath||'OneDrive/'+cloud.path+'/'+book.name;
                     delete book.blob;
                 }
                 if(!book.cloud)throw Error('Registro não vinculado a BLBTA.');
@@ -1238,9 +1283,14 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         $('cloudBtn').onclick=()=>{
             if(!cloudCanSwitch()){toast('Encerre a leitura ou edição e aguarde a operação atual.');return;}
             $('cloudClient').value=cloud.client||cloudReadSetting(CLOUD_CONFIG);
+            $('cloudPath').value=cloud.active?cloud.path:(cloudReadSetting(CLOUD_PATH)||CLOUD_ROOT);
             cloudMessage();cloudUI();$('cloudDialog').showModal();
         };
         $('cloudLogin').onclick=async()=>{try{await cloudLogin();}catch(e){cloudMessage(e.message,true);}};
+        $('cloudRetry').onclick=async()=>{
+            try{cloud.path=validateCloudPath($('cloudPath').value);cloudWriteSetting(CLOUD_PATH,cloud.path);await cloudAfterLogin();}
+            catch(e){cloudMessage(e.message,true);}
+        };
         $('cloudClose').onclick=()=>$('cloudDialog').close();
         $('cloudSync').onclick=async()=>{if(cloudCanSwitch())await cloudRefresh();else toast('Encerre a leitura ou edição e aguarde a operação atual.');};
         $('cloudDisconnect').onclick=async()=>{
@@ -3006,7 +3056,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             render();
             try{db=await openDB();books=await getAll();render();}
             catch(e){$('storageNote').textContent='Armazenamento local indisponível · '+e.message;}
-            try{$('cloudClient').value=cloudReadSetting(CLOUD_CONFIG);await cloudResumeAuth();}catch(e){toast('Falha na conexão: '+e.message);}
+            try{$('cloudClient').value=cloudReadSetting(CLOUD_CONFIG);$('cloudPath').value=cloudReadSetting(CLOUD_PATH)||CLOUD_ROOT;await cloudResumeAuth();}catch(e){toast('Falha na conexão: '+e.message);}
         })();
 
     </script>
