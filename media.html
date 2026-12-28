@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CBT Media Library V1.4</title>
+<title>CBT Media Library V1.5</title>
 <style>
 :root{color-scheme:dark;--bg:#10141b;--panel:#171d27;--line:#293443;--muted:#9baabf;--text:#e6ebf3;--accent:#69c5ec;--blue:#164668;--danger:#ec9b9b;--tile:220px;--ui-font-scale:1}
 [hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;font:calc(14px * var(--ui-font-scale)) system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);border-radius:7px;background:#202936;padding:8px 11px}button{cursor:pointer;white-space:nowrap}button:hover:not(:disabled){background:#2c3b4e;border-color:#58758f}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{background:#19638a;border-color:#277ea7;color:#fff}.icon{min-width:35px;padding:7px 9px;font-size:calc(17px * var(--ui-font-scale));line-height:1.1}input[type=range]{padding:0;accent-color:var(--accent);width:93px}.muted{color:var(--muted)}.tiny{font-size:calc(12px * var(--ui-font-scale))}.danger{color:var(--danger)}.app{height:100%;display:flex;flex-direction:column;overflow:hidden}
@@ -35,12 +35,15 @@ dialog{border:1px solid #455871;background:#1a2330;color:var(--text);border-radi
 .od-address{display:flex;align-items:center;gap:5px}.od-address input{flex:1;min-width:0}
 #odMessage{white-space:normal;overflow-wrap:anywhere;min-height:22px}
 #cloudDialog{max-width:min(92vw,600px)}
+.scan-panel{display:flex;align-items:center;gap:10px;padding:9px 17px;background:#183447;border-bottom:1px solid #3d6275;color:#d3eafa}.scan-panel span{flex:1;overflow-wrap:anywhere}.scan-panel button{padding:5px 9px}.pager{display:flex;align-items:center;gap:8px;justify-content:center;padding:5px 10px 10px;color:var(--muted)}.pager button{padding:5px 12px}.viewer-failure{max-width:min(600px,90vw);text-align:center;padding:18px;display:grid;gap:9px}.viewer-failure p{overflow-wrap:anywhere}.viewer-failure .actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.viewer-preview-note{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#162536e8;padding:6px 10px;border-radius:6px;z-index:2}
+.media-editor{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;inset:0;border-radius:0;background:#10151e;border:0}.media-editor[open]{display:flex;flex-direction:column}.ed-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#182331;border-bottom:1px solid var(--line)}.ed-head strong{white-space:nowrap}.ed-head span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-status{padding:7px 12px;background:#142534;color:#bfddec;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.ed-body{display:grid;grid-template-columns:minmax(0,1fr) 265px;min-height:0;flex:1}.ed-previews{min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px}.ed-panel{display:flex;flex-direction:column;min-height:0;min-width:0;background:#080b10;border:1px solid var(--line);border-radius:6px;overflow:hidden}.ed-label{padding:7px;text-align:center;background:#233142;font-size:.85em;letter-spacing:.06em}.ed-stage{min-height:0;flex:1;display:grid;place-items:center;position:relative;overflow:hidden}.ed-stage img,.ed-stage video,.ed-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ed-transport{grid-column:1/-1;display:flex;gap:7px;align-items:center;flex-wrap:wrap}.ed-transport input{flex:1;min-width:80px}.ed-options{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:#171f2b;border-left:1px solid var(--line)}.ed-options h3{margin:6px 0 0;font-size:1em;color:#c3d8ed}.ed-options label{display:block;margin:0;font-size:.86em}.ed-options label:has(input[type=range]){display:flex;flex-wrap:wrap;justify-content:space-between}.ed-options label input[type=range]{width:100%}.ed-options label select,.ed-options label input:not([type=checkbox]):not([type=range]){width:100%;min-width:0;display:block;margin-top:4px}.ed-tools,.ed-crop{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ed-tools button{padding:5px;white-space:normal}.ed-options progress{width:100%}.ed-options p{margin:4px 0}.ed-options #edVideoOptions,.ed-options #edPhotoOptions{display:grid;gap:8px}.ed-options details{padding:6px;background:#202b39;border-radius:5px}.ed-options summary{cursor:pointer}.ed-options output{color:#91cfff}
+@media(max-width:780px){.ed-body{display:flex;flex-direction:column;overflow:auto}.ed-previews{flex:none;height:47vh}.ed-options{overflow:visible;flex:none;border-left:0;border-top:1px solid var(--line)}.ed-head{flex-wrap:wrap}.ed-head span{min-width:80px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo" aria-hidden="true">▧</div><div><b>CBT Media Library</b><small>V1.4 · Biblioteca de fotos e vídeos</small></div></div>
+ <div class="brand"><div class="logo" aria-hidden="true">▧</div><div><b>CBT Media Library</b><small>V1.5 · Biblioteca de fotos e vídeos</small></div></div>
  <div class="tools">
  <button id="toggleSidebar" class="icon" title="Ocultar ou mostrar painel lateral" aria-label="Ocultar ou mostrar painel lateral" aria-expanded="true" aria-controls="sidebar">☰</button>
  <div class="font-zoom" role="group" aria-label="Zoom da fonte da interface">
@@ -50,6 +53,7 @@ dialog{border:1px solid #455871;background:#1a2330;color:var(--text);border-radi
  </div>
  <button id="open" class="primary" title="Abrir a pasta raiz que contém Fotos, Videos e o catálogo">📁 Abrir raiz</button>
  <button id="cloudConnect" title="Conectar e navegar no OneDrive pessoal">☁ OneDrive</button>
+ <button id="editorOpen" title="Editar uma foto ou vídeo local">✎ Editor</button>
  <button id="refresh" class="icon" title="Atualizar arquivos da pasta" aria-label="Atualizar" disabled>↻</button>
  <button id="save" class="icon" title="Salvar catálogo" aria-label="Salvar catálogo" disabled>▣</button>
  <button id="export" class="icon" title="Exportar cópia do catálogo JSON" aria-label="Exportar catálogo" disabled>⇩</button>
@@ -58,7 +62,7 @@ dialog{border:1px solid #455871;background:#1a2330;color:var(--text);border-radi
  <button id="help" class="icon" title="Ajuda" aria-label="Ajuda">?</button>
  </div>
 </header>
-<div id="progress" class="progress" hidden></div>
+<div id="progress" class="progress" hidden></div><div id="scanInfo" class="scan-panel" hidden role="status"><span id="scanText">Lendo OneDrive…</span><button id="scanStop">Cancelar leitura</button></div>
 <div class="main">
 <aside id="sidebar" class="sidebar">
  <div class="side-title">BIBLIOTECA</div>
@@ -83,7 +87,7 @@ dialog{border:1px solid #455871;background:#1a2330;color:var(--text);border-radi
  <label class="zoom" title="Tamanho das miniaturas">▦ <input id="zoom" type="range" min="135" max="360" step="15" value="220" aria-label="Tamanho das miniaturas"> ▦</label>
  </div></div>
  <div class="selection" id="selection" hidden><strong id="selectedCount"></strong><button id="addTo" class="primary">Adicionar a pasta</button><button id="removeFrom" hidden>Retirar desta pasta</button><button id="favMany">★ Favoritar</button><button id="clearSelection">Limpar seleção</button></div>
- <div class="gallery-wrap" id="scrollArea"><div id="gallery" class="gallery"></div><div id="empty" class="empty"></div></div>
+ <div id="pager" class="pager" hidden><button id="pagePrev">‹</button><span id="pageInfo"></span><button id="pageNext">›</button></div><div class="gallery-wrap" id="scrollArea"><div id="gallery" class="gallery"></div><div id="empty" class="empty"></div></div>
 </main></div>
 <footer class="status"><span id="status">Offline · nenhuma mídia enviada à internet.</span><span id="saveStatus">Sem catálogo</span></footer>
 </div>
@@ -98,10 +102,10 @@ dialog{border:1px solid #455871;background:#1a2330;color:var(--text);border-radi
 <div class="dialog-actions"><button id="odLogin" class="primary">Conectar OneDrive</button><button id="odDisconnect" hidden>Desconectar</button></div>
 <p id="odMessage" class="tiny" role="status"></p>
 <div id="odBrowseArea" hidden><div class="tree-header"><button id="odUp" title="Pasta superior">↑</button><div id="odPath"></div></div><div id="odFolders"></div><div class="dialog-actions"><button id="odLast" disabled>Última raiz</button><button id="odUse" class="primary" disabled>Usar esta pasta como raiz</button></div></div>
-<div class="dialog-actions"><button data-close="cloudDialog">Fechar</button></div></dialog>
+<div class="dialog-actions"><button id="odCancelScan" hidden>Cancelar leitura</button><button data-close="cloudDialog">Fechar</button></div></dialog>
 <dialog id="helpDialog"><h2>Ajuda · CBT Media Library</h2><div class="help-body">
 <h3>1. Estrutura portátil (OneDrive ou disco local)</h3><p>Abra o HTML diretamente no Chrome ou Edge. Guarde a ferramenta no mesmo diretório raiz que contém Fotos, Videos e CBT_media_catalog.json. Clique em Abrir raiz e selecione esse diretório, nunca uma subpasta isolada se quiser usar toda a biblioteca.</p><pre style="background:#101720;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:calc(12px * var(--ui-font-scale))">Biblioteca de mídias/
-├── CBT_Media_Library_V1_4.html
+├── CBT_Media_Library_V1_5.html
 ├── CBT_media_catalog.json
 ├── Fotos/
 │   └── Século XX/
@@ -113,10 +117,32 @@ dialog{border:1px solid #455871;background:#1a2330;color:var(--text);border-radi
 <h3>3. Salvar catálogo e abrir em outro computador</h3><p>Salvar catálogo grava <b>todas</b> as pastas virtuais, inclusive vazias, suas relações de pasta superior, referências relativas de mídia e favoritos em CBT_media_catalog.json na raiz. A estrutura real é detectada ao abrir a raiz. Com permissão de escrita, as mudanças são salvas automaticamente. Sem essa permissão, Salvar/Exportar baixa o JSON; coloque-o na raiz, substituindo a versão anterior. Se o OneDrive sincronizar a raiz completa, a outra máquina recuperará a mesma organização ao selecionar a raiz. Aguarde a sincronização e evite editar simultaneamente em dois computadores. Se o catálogo for alterado no disco depois de aberto, a gravação direta será bloqueada; exporte suas alterações e reabra a raiz para evitar sobreposição. Catálogos da V1.1 são importados automaticamente como pastas de primeiro nível; para que as referências sejam encontradas, use a mesma raiz de mídia anterior. Se mudar a raiz para um diretório superior, os caminhos antigos poderão precisar de atualização. Mantenha cópias de segurança do JSON e das mídias.</p>
 <h3>4. Visualizar</h3><p>Na barra superior, A− e A+ diminuem ou aumentam as fontes de toda a ferramenta entre 70% e 150%. Clique no percentual para restaurar 100%. A preferência é guardada localmente no navegador, quando permitido, e não modifica o tamanho das miniaturas nem o zoom da foto.</p><p>Clique na miniatura para abrir. Use as setas ou o teclado para navegar, Esc para fechar e ⛶ para tela cheia. A apresentação passa as fotos a cada 4 segundos. Use os botões − e +, o controle de zoom (25% a 500%) ou a roda do mouse para ampliar/reduzir. Arraste a foto ampliada para explorar os detalhes. Ajustar (ou a tecla 0) volta ao enquadramento inicial. O zoom é mantido durante a apresentação; a posição é centralizada a cada nova foto. Vídeos dependem dos codecs disponíveis no navegador. Alguns formatos (HEIC, RAW, certos AVI/MOV/MKV) podem ser catalogados, mas não exibidos.</p>
 <h3>5. Manutenção</h3><p>Use Atualizar para detectar novos arquivos; em navegadores sem acesso direto, selecione novamente a pasta. Renomear ou mover mídias altera seu caminho relativo e pode exigir nova classificação. A ordenação por data usa a última modificação do arquivo, não a data EXIF da fotografia.</p>
-<h3>6. OneDrive direto (sem pasta sincronizada)</h3><p>O botão ☁ OneDrive conecta à sua conta pessoal da Microsoft por OAuth 2.0 com PKCE. No modo direto, a aplicação precisa estar em uma URL <b>HTTPS</b> ou <b>http://localhost</b>; abrir com file:// continua funcionando somente para pastas locais/sincronizadas. Se você já hospeda a CBT Library, hospede este HTML no mesmo servidor; adicione a URI exata desta nova página ao registro do aplicativo. Em um computador com Python, alternativamente, abra um terminal na pasta do HTML, execute <code>python -m http.server 8080 --bind 127.0.0.1</code> e acesse <code>http://localhost:8080/CBT_Media_Library_V1_4.html</code>.</p><ol><li>No Microsoft Entra, use um aplicativo que aceite contas pessoais Microsoft (o mesmo ID da CBT Library pode servir). Em Autenticação, adicione a plataforma <b>Aplicativo de página única (SPA)</b> com a URI exibida pelo Media Library. Configure Microsoft Graph, permissões delegadas Files.ReadWrite; a autenticação solicita também offline_access para renovar a sessão. Não crie segredo de cliente.</li><li>Na ferramenta clique ☁ OneDrive, informe o ID do aplicativo, conecte e autorize. Depois navegue pelas pastas da unidade e escolha a raiz que contém as mídias. A árvore lateral reproduzirá todas as subpastas acessíveis, inclusive vazias. Evite escolher a raiz de toda a unidade se houver muitos arquivos.</li><li>Os caminhos são relativos à raiz selecionada; use a mesma raiz no modo local e no modo nuvem para reaproveitar o catálogo. O arquivo CBT_media_catalog.json é lido e salvo nessa raiz. Alterações concorrentes detectadas bloqueiam a gravação; exporte uma cópia antes de recarregar.</li><li>Miniaturas e arquivos são solicitados sob demanda, sem baixar toda a coleção. Para vídeo, o navegador utiliza a URL temporária do próprio OneDrive; depende do codec, conexão e permissões. O acesso direto precisa de internet. Atalhos de pastas compartilhadas (remoteItem) não são percorridos nesta revisão. A exportação de mídia grande pode consumir memória/tempo.</li><li>O ID e a última raiz são lembrados no navegador. Tokens de sessão ficam apenas no sessionStorage desta aba; ao encerrar a sessão/aba pode ser necessário autenticar novamente. Clique Última raiz para reabrir. Ao trocar de conta, navegue e selecione a nova raiz.</li></ol>
-<h3>Privacidade</h3><p>O modo local continua offline. O modo OneDrive comunica diretamente com a Microsoft; não envia mídia a outros serviços. Apenas o catálogo JSON é criado/alterado; os arquivos originais não são modificados pelo programa. A integração direta foi implementada com Microsoft Graph. Foram verificados sintaxe, referências dos controles, navegação paginada simulada, catálogo compatível, gravação e detecção de alteração concorrente. Autenticação e acesso a uma conta real, permissões no Windows e teste visual do navegador ainda precisam de validação.</p>
+<h3>6. OneDrive direto (sem pasta sincronizada)</h3><p>O botão ☁ OneDrive conecta à sua conta pessoal da Microsoft por OAuth 2.0 com PKCE. No modo direto, a aplicação precisa estar em uma URL <b>HTTPS</b> ou <b>http://localhost</b>; abrir com file:// continua funcionando somente para pastas locais/sincronizadas. Se você já hospeda a CBT Library, hospede este HTML no mesmo servidor; adicione a URI exata desta nova página ao registro do aplicativo. Em um computador com Python, alternativamente, abra um terminal na pasta do HTML, execute <code>python -m http.server 8080 --bind 127.0.0.1</code> e acesse <code>http://localhost:8080/CBT_Media_Library_V1_5.html</code>.</p><ol><li>No Microsoft Entra, use um aplicativo que aceite contas pessoais Microsoft (o mesmo ID da CBT Library pode servir). Em Autenticação, adicione a plataforma <b>Aplicativo de página única (SPA)</b> com a URI exibida pelo Media Library. Configure Microsoft Graph, permissões delegadas Files.ReadWrite; a autenticação solicita também offline_access para renovar a sessão. Não crie segredo de cliente.</li><li>Na ferramenta clique ☁ OneDrive, informe o ID do aplicativo, conecte e autorize. Depois navegue pelas pastas da unidade e escolha a raiz que contém as mídias. A árvore lateral reproduzirá todas as subpastas acessíveis, inclusive vazias. Evite escolher a raiz de toda a unidade se houver muitos arquivos.</li><li>Os caminhos são relativos à raiz selecionada; use a mesma raiz no modo local e no modo nuvem para reaproveitar o catálogo. O arquivo CBT_media_catalog.json é lido e salvo nessa raiz. Alterações concorrentes detectadas bloqueiam a gravação; exporte uma cópia antes de recarregar.</li><li>Miniaturas e arquivos são solicitados sob demanda, sem baixar toda a coleção. Para vídeo, o navegador utiliza a URL temporária do próprio OneDrive; depende do codec, conexão e permissões. O acesso direto precisa de internet. Atalhos de pastas compartilhadas (remoteItem) não são percorridos nesta revisão. A exportação de mídia grande pode consumir memória/tempo.</li><li>O ID e a última raiz são lembrados no navegador. Tokens de sessão ficam apenas no sessionStorage desta aba; ao encerrar a sessão/aba pode ser necessário autenticar novamente. Clique Última raiz para reabrir. Ao trocar de conta, navegue e selecione a nova raiz.</li></ol>
+<h3>7. Editor integrado (V1.5)</h3><p>Use ✎ na barra superior para abrir um arquivo local, ou abra uma mídia da biblioteca e clique em ✎ no visualizador. O editor funciona dentro deste HTML, usando Canvas 2D. Mostra original e editado simultaneamente. Fotos: giro, espelhamento, recorte, brilho, contraste, saturação, sépia, preto e branco, limite de resolução e exportação PNG/JPEG/WebP. Para vídeo: os mesmos filtros, trecho por início/fim, velocidade, remover áudio, trilha musical escolhida pelo usuário, avançar/aproximar quadro e extrair PNG. Exporta WebM (ou MP4 quando o gravador nativo oferecer suporte), em tempo real; mantenha a aba em primeiro plano. Tamanho máximo de edição de 768 MiB e exportação de 10 minutos por trecho. Saída até 1920 px (vídeo) e 4096 px (foto); não amplia além do original. O original não é sobrescrito. Para editar um arquivo do OneDrive, o original precisa estar acessível para download. Não inclui FFmpeg, modelos ONNX, restauração generativa ou editor multicenas. Vídeos incompatíveis com os codecs nativos podem exigir conversão externa no Media Studio.</p><p>A leitura do OneDrive é feita em lotes de até quatro pastas, com contador de pastas e mídias e cancelamento. A galeria mostra até 120 mídias por página mantendo filtros, favoritos e seleções. Os totais são da biblioteca inteira. A visualização tenta o original por diferentes métodos, e, se não for possível, informa o motivo e permite tentar novamente ou abrir no OneDrive. Uma imagem reduzida, quando disponível, é identificada como prévia e não é usada para editar o original.</p><h3>Privacidade</h3><p>O modo local continua offline. O modo OneDrive comunica diretamente com a Microsoft; não envia mídia a outros serviços. Apenas o catálogo JSON é criado/alterado; os arquivos originais não são modificados pelo programa. A integração direta utiliza Microsoft Graph. Testes simulados verificaram os caminhos relativos, paginação, catálogo e detecção de alteração concorrente. O acesso ao OneDrive na V1.4 foi confirmado pelo usuário no Edge; a V1.5 ainda precisa de homologação visual e de exportação de vídeo no Windows.</p>
 </div><div class="dialog-actions"><button data-close="helpDialog" class="primary">Fechar</button></div></dialog>
-<dialog class="viewer" id="viewer"><div class="viewer-head"><button class="icon" id="closeViewer" title="Fechar (Esc)">✕</button><div class="viewer-title"><b id="viewerName"></b><small id="viewerPath"></small></div><button class="icon" id="viewerFav" aria-label="Favorito" title="Favorito">☆</button><button class="icon" id="viewerDownload" title="Salvar cópia da mídia" aria-label="Salvar cópia">⇩</button><button class="icon" id="viewerFull" title="Tela cheia" aria-label="Tela cheia">⛶</button></div><div class="viewer-stage" id="stage"><button class="viewer-nav prev" id="prev" title="Anterior">‹</button><div id="viewerMedia"></div><button class="viewer-nav next" id="next" title="Próxima">›</button></div><div class="viewer-foot"><span id="viewerIndex"></span><button id="playSlides">▶ Apresentação</button><div class="view-zoom" id="viewZoomControls" role="group" aria-label="Zoom da foto"><button id="zoomOut" class="icon" title="Diminuir zoom (−)" aria-label="Diminuir zoom">−</button><input type="range" min="25" max="500" step="5" value="100" id="viewerZoom" aria-label="Zoom da foto"><button id="zoomIn" class="icon" title="Aumentar zoom (+)" aria-label="Aumentar zoom">＋</button><output id="zoomValue" for="viewerZoom">100%</output><button id="zoomFit" title="Ajustar foto à tela (0)">Ajustar</button></div><span id="viewerMeta"></span></div></dialog>
+<dialog class="viewer" id="viewer"><div class="viewer-head"><button class="icon" id="closeViewer" title="Fechar (Esc)">✕</button><div class="viewer-title"><b id="viewerName"></b><small id="viewerPath"></small></div><button class="icon" id="viewerEdit" title="Editar esta mídia" aria-label="Editar">✎</button><button class="icon" id="viewerFav" aria-label="Favorito" title="Favorito">☆</button><button class="icon" id="viewerDownload" title="Salvar cópia da mídia" aria-label="Salvar cópia">⇩</button><button class="icon" id="viewerFull" title="Tela cheia" aria-label="Tela cheia">⛶</button></div><div class="viewer-stage" id="stage"><button class="viewer-nav prev" id="prev" title="Anterior">‹</button><div id="viewerMedia"></div><button class="viewer-nav next" id="next" title="Próxima">›</button></div><div class="viewer-foot"><span id="viewerIndex"></span><button id="playSlides">▶ Apresentação</button><div class="view-zoom" id="viewZoomControls" role="group" aria-label="Zoom da foto"><button id="zoomOut" class="icon" title="Diminuir zoom (−)" aria-label="Diminuir zoom">−</button><input type="range" min="25" max="500" step="5" value="100" id="viewerZoom" aria-label="Zoom da foto"><button id="zoomIn" class="icon" title="Aumentar zoom (+)" aria-label="Aumentar zoom">＋</button><output id="zoomValue" for="viewerZoom">100%</output><button id="zoomFit" title="Ajustar foto à tela (0)">Ajustar</button></div><span id="viewerMeta"></span></div></dialog>
+<dialog id="editDialog" class="media-editor">
+ <div class="ed-head"><strong>✎ Editor de mídia</strong><span id="edName" class="muted"></span><button id="edOpen" title="Abrir arquivo local">📁 Abrir arquivo</button><button id="edClose" title="Fechar editor">✕</button></div>
+ <div id="edStatus" class="ed-status" role="status">Selecione uma foto ou vídeo.</div>
+ <div class="ed-body">
+  <div class="ed-previews">
+   <div class="ed-panel"><div class="ed-label">ORIGINAL</div><div class="ed-stage"><img id="edImg" alt="Original" hidden><video id="edVideo" playsinline preload="metadata" disablepictureinpicture hidden></video><div id="edEmpty" class="muted">Nenhum arquivo carregado.</div></div></div>
+   <div class="ed-panel"><div class="ed-label">EDITADO</div><div class="ed-stage"><canvas id="edCanvas" hidden></canvas></div></div>
+   <div class="ed-transport" id="edTransport" hidden><button id="edPlay" title="Reproduzir ou pausar">▶</button><button id="edBack" title="Voltar aproximadamente um quadro">|◀</button><button id="edFwd" title="Avançar aproximadamente um quadro">▶|</button><input id="edSeek" type="range" min="0" max="1" step=".01" value="0" aria-label="Posição do vídeo"><span id="edClock">0:00</span></div>
+  </div>
+  <aside class="ed-options">
+   <h3>Transformação</h3><div class="ed-tools"><button id="edLeft" title="Girar à esquerda">↶ 90°</button><button id="edRight" title="Girar à direita">↷ 90°</button><button id="edFlipX" title="Espelhar horizontalmente">↔</button><button id="edFlipY" title="Espelhar verticalmente">↕</button></div>
+   <label>Limite do lado maior<select id="edSize"><option value="0">Original (limitado pelo navegador)</option><option value="480">480 px</option><option value="720">720 px</option><option value="1080">1080 px</option><option value="1920">1920 px</option><option value="4096">4096 px (foto)</option></select></label>
+   <details><summary>Recorte das bordas (%)</summary><div class="ed-crop"><label>Esquerda<input id="edCropL" type="number" min="0" max="90" value="0"></label><label>Direita<input id="edCropR" type="number" min="0" max="90" value="0"></label><label>Topo<input id="edCropT" type="number" min="0" max="90" value="0"></label><label>Base<input id="edCropB" type="number" min="0" max="90" value="0"></label></div></details>
+   <h3>Ajustes de imagem</h3><label>Brilho <output id="edBrightVal">100%</output><input id="edBright" type="range" min="20" max="200" value="100"></label><label>Contraste <output id="edContrastVal">100%</output><input id="edContrast" type="range" min="20" max="200" value="100"></label><label>Saturação <output id="edSatVal">100%</output><input id="edSat" type="range" min="0" max="200" value="100"></label><label>Temperatura sépia <output id="edSepiaVal">0%</output><input id="edSepia" type="range" min="0" max="100" value="0"></label><label><input id="edGray" type="checkbox"> Preto e branco</label>
+   <div class="ed-tools"><button id="edAuto">✦ Melhoria suave</button><button id="edReset">⟲ Restaurar</button></div>
+   <div id="edVideoOptions" hidden><h3>Trecho de vídeo</h3><div class="ed-crop"><label>Início (s)<input id="edStart" type="number" min="0" step=".01" value="0"></label><label>Fim (s)<input id="edEnd" type="number" min="0" step=".01" value="0"></label></div><div class="ed-tools"><button id="edMarkStart">Marcar início</button><button id="edMarkEnd">Marcar fim</button></div><label>Velocidade<select id="edSpeed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label><label><input id="edMute" type="checkbox"> Remover áudio original</label><label>Trilha adicional (arquivo local)<input id="edMusic" type="file" accept="audio/*"></label><label>Volume da trilha<input id="edMusicVol" type="range" min="0" max="100" value="70"></label><label><input id="edMusicLoop" type="checkbox" checked> Repetir trilha</label><button id="edFrame">▧ Exportar quadro PNG</button><p class="tiny muted">Exportação em tempo real; mantenha a aba aberta. Avanço de quadro aproximado a 30 FPS.</p></div>
+   <div id="edPhotoOptions"><label>Formato<select id="edFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label></div>
+   <button id="edExport" class="primary" disabled>⇩ Exportar cópia</button><button id="edCancel" hidden>Cancelar exportação</button><progress id="edProgress" max="1" value="0" hidden></progress><p class="tiny muted">O original é preservado. A cópia é baixada pelo navegador.</p>
+  </aside>
+ </div>
+ <input id="edFile" type="file" accept="image/*,video/*,.mkv,.avi,.mov,.vob" hidden>
+</dialog>
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -225,13 +251,15 @@ function thumbnail(i,media,epoch){
 }
 function pumpVideos(){while(runningVideos<2&&videoJobs.length){const job=videoJobs.shift();if(job.epoch!==thumbEpoch)continue;runningVideos++;videoThumb(job).finally(()=>{runningVideos--;pumpVideos()})}}
 async function videoThumb({i,media,epoch}){let url,v;try{const f=await fileOf(i);if(epoch!==thumbEpoch)return;url=URL.createObjectURL(f);v=document.createElement('video');v.muted=true;v.preload='metadata';v.playsInline=true;await new Promise((res,rej)=>{let timer=setTimeout(()=>rej(Error('timeout')),6000);v.onloadeddata=()=>{clearTimeout(timer);res()};v.onerror=()=>{clearTimeout(timer);rej(Error('codec'))};v.src=url;v.preload='auto'});if(epoch!==thumbEpoch||!media.isConnected||!v.videoWidth)return;const canvas=document.createElement('canvas');canvas.width=350;canvas.height=Math.round(350*v.videoHeight/v.videoWidth);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);const img=make('img');img.alt='';img.src=canvas.toDataURL('image/jpeg',.68);media.append(img)}catch{}finally{if(v){v.removeAttribute('src');v.load()}if(url)URL.revokeObjectURL(url)}}
-function render(){renderSidebar();const names={all:'Todas as mídias',photo:'Fotos',video:'Vídeos',fav:'Favoritos',unassigned:'Sem classificação'},a=album(),disk=diskView();$('heading').textContent=a?.name||(disk!==null?baseName(disk):names[current])||names.all;$('breadcrumb').hidden=!a&&disk===null;$('breadcrumb').textContent=a?'Catálogo / '+folderCrumb(a.id):disk!==null?'Raiz / '+disk.replaceAll('/',' / '):'';$('subfoldersWrap').hidden=!a&&disk===null;visible=getVisible();const valid=new Set(visible.map(i=>i.path));selected=new Set([...selected].filter(p=>valid.has(p)));const n=visible.length;$('summary').textContent=opened?n+' mídia'+(n===1?'':'s')+' · '+visible.filter(i=>i.kind==='photo').length+' fotos · '+visible.filter(i=>i.kind==='video').length+' vídeos':'Abra uma pasta para começar.';$('slideshow').disabled=!visible.some(i=>i.kind==='photo');$('selectAll').disabled=busy||!n;releaseThumbs();const epoch=thumbEpoch;const gallery=$('gallery');gallery.replaceChildren();const empty=$('empty');empty.replaceChildren();empty.hidden=n>0;
+let pageIndex=0,pageKey='',PAGE_SIZE=120;
+function render(){renderSidebar();const names={all:'Todas as mídias',photo:'Fotos',video:'Vídeos',fav:'Favoritos',unassigned:'Sem classificação'},a=album(),disk=diskView();$('heading').textContent=a?.name||(disk!==null?baseName(disk):names[current])||names.all;$('breadcrumb').hidden=!a&&disk===null;$('breadcrumb').textContent=a?'Catálogo / '+folderCrumb(a.id):disk!==null?'Raiz / '+disk.replaceAll('/',' / '):'';$('subfoldersWrap').hidden=!a&&disk===null;visible=getVisible();const valid=new Set(visible.map(i=>i.path));selected=new Set([...selected].filter(p=>valid.has(p)));const n=visible.length;const key=[current,$('search').value,$('kind').value,$('sort').value,includeChildren()].join('|');if(key!==pageKey){pageIndex=0;pageKey=key}pageIndex=Math.max(0,Math.min(pageIndex,Math.ceil(n/PAGE_SIZE)-1));const pageStart=pageIndex*PAGE_SIZE;$('pager').hidden=n<=PAGE_SIZE;$('pagePrev').disabled=pageIndex===0;$('pageNext').disabled=pageStart+PAGE_SIZE>=n;$('pageInfo').textContent=(pageStart+1)+'–'+Math.min(n,pageStart+PAGE_SIZE)+' de '+n; $('summary').textContent=opened?n+' mídia'+(n===1?'':'s')+' · '+visible.filter(i=>i.kind==='photo').length+' fotos · '+visible.filter(i=>i.kind==='video').length+' vídeos':'Abra uma pasta para começar.';$('slideshow').disabled=!visible.some(i=>i.kind==='photo');$('selectAll').disabled=busy||!n;releaseThumbs();const epoch=thumbEpoch;const gallery=$('gallery');gallery.replaceChildren();const empty=$('empty');empty.replaceChildren();empty.hidden=n>0;
 if(!n){const box=make('div','empty-inner');box.append(make('div','empty-icon',opened?'▦':'▧'),make('h2','',!opened?'Sua biblioteca de mídia':items.length?'Nenhuma mídia nesta visualização':'Nenhuma foto ou vídeo encontrado'),make('p','',!opened?'Abra a pasta onde estão suas fotos e vídeos. As pastas reais serão apresentadas automaticamente, e você poderá criar pastas no catálogo.':items.length?'Altere os filtros, inclua subpastas ou adicione mídias a uma pasta do catálogo.':'Escolha outra pasta ou acrescente arquivos de mídia à pasta atual.'));if(!opened){const b=make('button','primary','📁 Abrir raiz');b.onclick=openFolder;box.append(b);const cloud=make('button','','☁ OneDrive');cloud.onclick=odOpen;box.append(cloud);const last=make('button','','Reabrir última pasta');last.onclick=reopenLast;box.append(last);const fallback=make('button','','Selecionar pasta (alternativo)');fallback.onclick=()=>$('folderInput').click();box.append(fallback)}empty.append(box);renderSelection();return}
 observer='IntersectionObserver'in window?new IntersectionObserver((entries,activeObserver)=>{if(epoch!==thumbEpoch)return;for(const ent of entries)if(ent.isIntersecting){activeObserver.unobserve(ent.target);const i=byPath.get(ent.target.dataset.path);if(i)thumbnail(i,ent.target,epoch)}},{root:$('scrollArea'),rootMargin:'250px'}):null;
-const frag=document.createDocumentFragment();visible.forEach((i,index)=>{const c=make('div','card');c.dataset.path=i.path;c.tabIndex=0;c.title=i.path;const m=make('div','media');m.dataset.path=i.path;const ph=make('div','placeholder');ph.append(make('span','',i.kind==='video'?'▷':'▧'),make('small','',ext(i.name).toUpperCase()));m.append(ph,make('span','tag',i.kind==='video'?'▶ VÍDEO':'FOTO'));if(observer)observer.observe(m);else thumbnail(i,m,epoch);
+const frag=document.createDocumentFragment();visible.slice(pageStart,pageStart+PAGE_SIZE).forEach((i,offset)=>{const index=pageStart+offset;const c=make('div','card');c.dataset.path=i.path;c.tabIndex=0;c.title=i.path;const m=make('div','media');m.dataset.path=i.path;const ph=make('div','placeholder');ph.append(make('span','',i.kind==='video'?'▷':'▧'),make('small','',ext(i.name).toUpperCase()));m.append(ph,make('span','tag',i.kind==='video'?'▶ VÍDEO':'FOTO'));if(observer)observer.observe(m);else thumbnail(i,m,epoch);
 const checkbox=make('button','pick','');checkbox.title='Selecionar';checkbox.setAttribute('aria-label','Selecionar '+i.name);checkbox.onclick=e=>{e.stopPropagation();pick(i.path,index,e)};
 const heart=make('button','heart'+(favorite(i.path)?' fav':''),favorite(i.path)?'★':'☆');heart.title='Favorito';heart.setAttribute('aria-label','Favorito '+i.name);heart.onclick=e=>{e.stopPropagation();toggleFavorite(i.path)};m.append(checkbox,heart);
 const info=make('div','info');const meta=make('div','meta');meta.append(make('span','',i.path.includes('/')?i.path.slice(0,i.path.lastIndexOf('/')):'Raiz'),make('span','',formatSize(i.size)));info.append(make('div','filename',i.name),meta);c.append(m,info);c.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||selected.size)pick(i.path,index,e);else openViewer(index)};c.ondblclick=e=>{if(!e.target.closest('button'))openViewer(index)};c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='Enter')openViewer(index);if(e.key===' '){e.preventDefault();pick(i.path,index,e)}};frag.append(c)});gallery.append(frag);renderSelection()}
+$('pagePrev').onclick=()=>{if(pageIndex>0){pageIndex--;$('scrollArea').scrollTop=0;render()}};$('pageNext').onclick=()=>{if((pageIndex+1)*PAGE_SIZE<visible.length){pageIndex++;$('scrollArea').scrollTop=0;render()}};
 function toggleFavorite(p){const set=new Set(catalog.favorites);if(set.has(p))set.delete(p);else set.add(p);catalog.favorites=[...set];changed();render();if($('viewer').open)updateViewerFav()}
 function changed(){dirty=true;saveRevision++;saveState(root?'Salvamento pendente…':'Catálogo alterado · exporte o JSON','warn');clearTimeout(saveTimer);if(root)saveTimer=setTimeout(()=>saveCatalog(false),500)}
 function download(blob,name){const url=URL.createObjectURL(blob);const a=make('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
@@ -257,7 +285,7 @@ async function mayLeave(){if(!dirty)return true;if(root&&await saveCatalog(false
 async function walk(dir,prefix,out,serial,dirs){for await(const [name,handle] of dir.entries()){if(serial!==scanSerial)return;if(handle.kind==='directory'){const path=prefix+name;dirs.add(path);try{await walk(handle,path+'/',out,serial,dirs)}catch(e){scanSkipped++;console.warn('Subpasta não acessível:',name)}}else{const kind=classify(name);if(!kind)continue;try{const f=await handle.getFile();out.push({path:prefix+name,name,kind,size:f.size,modified:f.lastModified,handle});if(out.length%100===0)status('Lendo pasta… '+out.length+' mídias')}catch(e){scanSkipped++;console.warn('Arquivo não acessível:',name)}}}}
 async function readRootCatalog(dir){const raw=await readCatalogText(dir);return {cat:raw===null?blank():cleanCatalog(JSON.parse(raw)),raw}}
 function install(out,cat,name,handle,preserve=false,dirs=new Set(),baseline=null){
- items=out;byPath=new Map(items.map(i=>[i.path,i]));catalog=cat;root=handle;catalogBaseline=baseline;folderName=name;opened=true;indexDisk(dirs,out);
+ items=out;byPath=new Map(items.map(i=>[i.path,i]));catalog=cat;root=handle;pageIndex=0;catalogBaseline=baseline;folderName=name;opened=true;indexDisk(dirs,out);
  if(!preserve){current='all';expanded=new Set();for(const d of diskChildren.get('')||[])expanded.add('disk:'+d);for(const f of sortedVirtual())expanded.add(f.id)}
  else if(!['all','photo','video','fav','unassigned'].includes(current)&&!folderById(current)&&!(diskView()!==null&&diskDirs.has(diskView())))current='all';
  expandAncestors(current);selected.clear();lastIndex=-1;dirty=false;setBusy(false);
@@ -319,7 +347,96 @@ function wirePhotoPan(img){
  img.addEventListener('pointerup',end);img.addEventListener('pointercancel',end);img.addEventListener('lostpointercapture',end)
 }
 function openViewer(index,list=visible){stopSlides();viewerList=list.slice();viewerPos=index;if(!viewerList[index])return;viewerZoom=100;panX=panY=0;panDrag=null;if(!$('viewer').open)$('viewer').showModal();showViewerItem()}
-let viewEpoch=0;async function showViewerItem(){const epoch=++viewEpoch;const i=viewerList[viewerPos];if(!i)return;const host=$('viewerMedia');host.replaceChildren();panX=panY=0;panDrag=null;$('viewZoomControls').hidden=i.kind!=='photo';applyViewZoom();if(viewerURL){URL.revokeObjectURL(viewerURL);viewerURL=null}$('viewerName').textContent=i.name;$('viewerPath').textContent=i.path;$('viewerIndex').textContent=(viewerPos+1)+' / '+viewerList.length;$('viewerMeta').textContent=formatDate(i.modified)+' · '+formatSize(i.size);$('prev').disabled=viewerPos===0;$('next').disabled=viewerPos===viewerList.length-1;updateViewerFav();try{const source=i.cloudId?await odDownloadURL(i.cloudId):URL.createObjectURL(await fileOf(i));if(epoch!==viewEpoch||!$('viewer').open){if(!i.cloudId)URL.revokeObjectURL(source);return}viewerURL=i.cloudId?null:source;const e=make(i.kind==='photo'?'img':'video');if(i.kind==='photo'){e.alt=i.name;e.className='viewer-photo';e.onload=()=>{if(epoch===viewEpoch)applyViewZoom()};wirePhotoPan(e)}else{e.controls=true;e.playsInline=true;e.preload='metadata'}e.onerror=()=>{if(epoch!==viewEpoch)return;host.replaceChildren(make('p','muted','Formato não suportado pelo navegador. Use o botão ⇩ para salvar uma cópia.'))};host.append(e);e.referrerPolicy='no-referrer';e.src=source;if(i.kind==='photo')applyViewZoom()}catch(e){if(epoch===viewEpoch)host.append(make('p','muted','Não foi possível ler o arquivo.'))}}
+function mediaError(e){
+ const text=String(e?.message||e||'Falha sem detalhes').replace(/https?:\/\/\S+/gi,'[endereço omitido]').slice(0,220);
+ return text||'Falha sem detalhes';
+}
+function validMediaURL(s){try{return new URL(s).protocol==='https:'?s:null}catch{return null}}
+async function odMetadata(id){
+ // A projeção mínima documentada evita problemas de seleção de propriedades
+ // em algumas contas pessoais. A consulta sem projeção é o segundo caminho.
+ let last=null;
+ for(const suffix of ['?select=id,@microsoft.graph.downloadUrl,webUrl','?$select=id,@microsoft.graph.downloadUrl,webUrl','']){
+  try{const i=await odGraph(odItem(id)+suffix);const url=validMediaURL(i?.['@microsoft.graph.downloadUrl']);if(url)return {url,web:validMediaURL(i?.webUrl)};last=Error('O endereço temporário não foi retornado pelo OneDrive.');}
+  catch(e){last=e;if([401,403,404].includes(e.status))break;}
+ }
+ throw last||Error('Endereço temporário indisponível.');
+}
+async function odDownloadURL(id){return (await odMetadata(id)).url;}
+async function odBlob(id){
+ let last;
+ for(let n=0;n<2;n++){
+  try{const url=await odDownloadURL(id),r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(120000)});
+   if(!r.ok)throw Error('Falha na leitura de mídia (HTTP '+r.status+').');const b=await r.blob();if(!b.size)throw Error('O OneDrive retornou arquivo vazio.');return b;
+  }catch(e){last=e;}
+ }
+ throw Error('Não foi possível baixar o original: '+mediaError(last));
+}
+function stopViewerMedia(){
+ const host=$('viewerMedia');for(const el of host.querySelectorAll('video')){el.pause();el.removeAttribute('src');el.load();}
+ host.replaceChildren();if(viewerURL){URL.revokeObjectURL(viewerURL);viewerURL=null;}
+}
+function viewFailure(i,epoch,error,thumb=null){
+ if(epoch!==viewEpoch||!$('viewer').open)return;
+ stopViewerMedia();const host=$('viewerMedia'),box=make('div','viewer-failure');
+ box.append(make('strong','','Não foi possível exibir o original.'),make('p','muted',mediaError(error)));
+ const actions=make('div','actions'),retry=make('button','primary','↻ Tentar novamente'),downloadBtn=make('button','','⇩ Baixar original');
+ retry.onclick=showViewerItem;downloadBtn.onclick=()=>$('viewerDownload').click();actions.append(retry,downloadBtn);
+ if(i.cloudId){const btn=make('button','','☁ Abrir no OneDrive');btn.onclick=()=>odOpenOriginal(i);actions.append(btn);}
+ if(thumb){const img=make('img');img.alt='Prévia reduzida';img.referrerPolicy='no-referrer';img.style.cssText='max-width:100%;max-height:35vh;object-fit:contain';img.src=thumb;box.append(img,make('div','muted','Prévia reduzida — original não disponível.'));}
+ box.append(actions);host.append(box);
+}
+async function odOpenOriginal(i){
+ try{
+  let url=validMediaURL(i.webUrl);
+  if(!url){const item=await odGraph(odItem(i.cloudId)+'?$select=id,webUrl');url=validMediaURL(item.webUrl);}
+  if(!url)throw Error('O OneDrive não informou o endereço de visualização.');
+  const a=make('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();
+ }catch(e){notify(mediaError(e));}
+}
+async function attachViewer(i,epoch,source,objectURL){
+ if(epoch!==viewEpoch||!$('viewer').open){if(objectURL)URL.revokeObjectURL(source);return false;}
+ stopViewerMedia();const host=$('viewerMedia'),el=make(i.kind==='photo'?'img':'video');
+ if(objectURL)viewerURL=source;
+ if(i.kind==='photo'){el.alt=i.name;el.className='viewer-photo';wirePhotoPan(el);}
+ else{el.controls=true;el.playsInline=true;el.preload='metadata';el.disablePictureInPicture=true;}
+ el.referrerPolicy='no-referrer';host.append(el);
+ const ok=await new Promise(resolve=>{
+  let timer;const event=i.kind==='photo'?'load':'loadedmetadata';
+  const finish=good=>{clearTimeout(timer);el.removeEventListener(event,loaded);el.removeEventListener('error',failed);resolve(good);};
+  const loaded=()=>finish(true),failed=()=>finish(false);el.addEventListener(event,loaded);el.addEventListener('error',failed);
+  timer=setTimeout(()=>finish(false),30000);el.src=source;
+ });
+ if(epoch!==viewEpoch||!$('viewer').open)return false;
+ if(ok){if(i.kind==='photo')applyViewZoom();return true;}
+ stopViewerMedia();return false;
+}
+let viewEpoch=0;
+async function showViewerItem(){
+ const epoch=++viewEpoch,i=viewerList[viewerPos];if(!i)return;
+ stopViewerMedia();const host=$('viewerMedia');
+ panX=panY=0;panDrag=null;$('viewZoomControls').hidden=i.kind!=='photo';applyViewZoom();
+ $('viewerName').textContent=i.name;$('viewerPath').textContent=i.path;$('viewerIndex').textContent=(viewerPos+1)+' / '+viewerList.length;$('viewerMeta').textContent=formatDate(i.modified)+' · '+formatSize(i.size);$('prev').disabled=viewerPos===0;$('next').disabled=viewerPos===viewerList.length-1;updateViewerFav();
+ host.append(make('p','muted',i.cloudId?'Carregando original do OneDrive…':'Abrindo mídia…'));
+ let last=Error('Formato não suportado pelo navegador.');
+ if(i.cloudId){
+  // Vídeos são transmitidos primeiro. Fotos pequenas tentam Blob, para
+  // contornar falhas de exibição direta; ambas têm caminhos alternativos.
+  const methods=i.kind==='photo'&&i.size<=64*1024*1024?['blob','url']:['url','blob'];
+  for(const method of methods){
+   if(epoch!==viewEpoch||!$('viewer').open)return;
+   if(method==='blob'&&i.size>256*1024*1024)continue;
+   try{const source=method==='blob'?URL.createObjectURL(await odBlob(i.cloudId)):await odDownloadURL(i.cloudId);
+    if(await attachViewer(i,epoch,source,method==='blob'))return;
+   }catch(e){last=e;}
+  }
+  if(epoch!==viewEpoch)return;const thumb=i.kind==='photo'?await odThumbnail(i.cloudId):null;viewFailure(i,epoch,last,thumb);
+ }else{
+  try{if(await attachViewer(i,epoch,URL.createObjectURL(await fileOf(i)),true))return;}catch(e){last=e;}
+  viewFailure(i,epoch,last);
+ }
+}
+
 function updateViewerFav(){const i=viewerList[viewerPos];$('viewerFav').textContent=i&&favorite(i.path)?'★':'☆'}
 function go(delta){const n=viewerPos+delta;if(n>=0&&n<viewerList.length){viewerPos=n;showViewerItem()}}
 function startSlides(){stopSlides();if(!viewerList.some(i=>i.kind==='photo'))return notify('Não há fotos para apresentar.');if(viewerList[viewerPos]?.kind!=='photo'){viewerPos=viewerList.findIndex(i=>i.kind==='photo');showViewerItem()}$('playSlides').textContent='Ⅱ Pausar';slideTimer=setInterval(()=>{let k=viewerPos;do{k=(k+1)%viewerList.length}while(viewerList[k].kind!=='photo'&&k!==viewerPos);viewerPos=k;showViewerItem()},4000)}
@@ -365,7 +482,7 @@ $('zoomFit').onclick=fitViewer;
 $('viewerMedia').addEventListener('wheel',e=>{if(!photoElement()||e.deltaY===0)return;e.preventDefault();setViewerZoom(viewerZoom+(e.deltaY<0?25:-25),e)},{passive:false});
 if('ResizeObserver' in window){const viewerResize=new ResizeObserver(()=>{if($('viewer').open)applyViewZoom()});viewerResize.observe($('viewerMedia'))}
 else window.addEventListener('resize',()=>{if($('viewer').open)applyViewZoom()});
-$('closeViewer').onclick=()=>$('viewer').close();$('viewer').onclose=()=>{stopSlides();viewEpoch++;$('viewerMedia').replaceChildren();if(viewerURL)URL.revokeObjectURL(viewerURL);viewerURL=null};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('viewerFav').onclick=()=>{const i=viewerList[viewerPos];if(i)toggleFavorite(i.path)};$('viewerDownload').onclick=async()=>{const i=viewerList[viewerPos];if(i)try{download(await fileOf(i),i.name)}catch{notify('Não foi possível ler a mídia.')}};$('slideshow').onclick=()=>{openViewer(0,visible.filter(i=>i.kind==='photo'));startSlides()};$('playSlides').onclick=()=>slideTimer?stopSlides():startSlides();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=() => $(b.dataset.close).close());document.addEventListener('keydown',e=>{if($('viewer').open){if(photoElement()&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){if(['+','='].includes(e.key)){e.preventDefault();setViewerZoom(viewerZoom+25);return}if(e.key==='-'){e.preventDefault();setViewerZoom(viewerZoom-25);return}if(e.key==='0'){e.preventDefault();fitViewer();return}}if(e.key==='ArrowLeft'&&!['VIDEO','INPUT'].includes(e.target.tagName))go(-1);if(e.key==='ArrowRight'&&!['VIDEO','INPUT'].includes(e.target.tagName))go(1);return}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){selected.clear();renderSelection()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&!['INPUT','TEXTAREA'].includes(e.target.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('selectAll').click()}});
+$('closeViewer').onclick=()=>$('viewer').close();$('viewer').onclose=()=>{stopSlides();viewEpoch++;stopViewerMedia()};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('viewerFav').onclick=()=>{const i=viewerList[viewerPos];if(i)toggleFavorite(i.path)};$('viewerDownload').onclick=async()=>{const i=viewerList[viewerPos];if(i)try{download(await fileOf(i),i.name)}catch(e){notify('Não foi possível ler a mídia: '+mediaError(e));if(i.cloudId)void odOpenOriginal(i)}};$('slideshow').onclick=()=>{openViewer(0,visible.filter(i=>i.kind==='photo'));startSlides()};$('playSlides').onclick=()=>slideTimer?stopSlides():startSlides();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=() => $(b.dataset.close).close());document.addEventListener('keydown',e=>{if($('editDialog').open)return;if($('viewer').open){if(photoElement()&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){if(['+','='].includes(e.key)){e.preventDefault();setViewerZoom(viewerZoom+25);return}if(e.key==='-'){e.preventDefault();setViewerZoom(viewerZoom-25);return}if(e.key==='0'){e.preventDefault();fitViewer();return}}if(e.key==='ArrowLeft'&&!['VIDEO','INPUT'].includes(e.target.tagName))go(-1);if(e.key==='ArrowRight'&&!['VIDEO','INPUT'].includes(e.target.tagName))go(1);return}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){selected.clear();renderSelection()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&!['INPUT','TEXTAREA'].includes(e.target.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('selectAll').click()}});
 /* Integração OneDrive */
 // OneDrive pessoal — OAuth 2.0 PKCE, Microsoft Graph, sem segredo de aplicativo.
 // Catálogo versionado permanece no mesmo arquivo JSON usado pelo modo local.
@@ -434,7 +551,7 @@ async function odGraph(p,{method='GET',headers={},body,missing=false}={}){
  const url=odGraphURL(p);
  for(let attempt=0;attempt<4;attempt++){
   const token=await odAccess();
-  const r=await fetch(url,{method,headers:{...headers,Authorization:'Bearer '+token},body,credentials:'omit',referrerPolicy:'no-referrer'});
+  const r=await fetch(url,{method,headers:{...headers,Authorization:'Bearer '+token},body,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});
   if(r.status===401&&attempt===0&&od.refresh){await odAccess(true);continue}
   if([429,503].includes(r.status)&&attempt<3){await odDelay(1000*Math.min(30,Math.max(1,Number(r.headers.get('Retry-After'))||2**attempt)));continue}
   if(r.status===404&&missing)return null;
@@ -446,21 +563,11 @@ async function odGraph(p,{method='GET',headers={},body,missing=false}={}){
 const odItem=id=>'/me/drive/items/'+encodeURIComponent(id);
 const odChild=(id,name)=>odItem(id)+':/'+encodeURIComponent(name);
 async function odChildren(id){
- let next=odItem(id)+'/children?$select=id,name,size,file,folder,remoteItem,package,eTag,lastModifiedDateTime&$top=200',out=[];
+ let next=odItem(id)+'/children?$select=id,name,size,file,folder,remoteItem,package,eTag,lastModifiedDateTime,webUrl&$top=200',out=[];
  while(next){const p=await odGraph(next);if(!Array.isArray(p?.value))throw Error('Resposta incompleta do OneDrive.');out.push(...p.value);next=p['@odata.nextLink']||'';if(out.length>100000)throw Error('Pasta muito grande; selecione uma raiz menor.')}
  return out;
 }
 function odAllowedFolder(i){return !!i.folder&&!i.remoteItem&&typeof i.name==='string'&&relativeRef(i.name)===i.name&&!i.name.includes('/')}
-async function odDownloadURL(id){
- const i=await odGraph(odItem(id)+'?$select=id,name,size,file,@microsoft.graph.downloadUrl');
- const link=i?.['@microsoft.graph.downloadUrl'];if(!link||new URL(link).protocol!=='https:')throw Error('O OneDrive não forneceu uma URL de leitura.');
- return link;
-}
-async function odBlob(id){
- const link=await odDownloadURL(id);
- const r=await fetch(link,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
- if(!r.ok)throw Error('Falha na leitura de mídia (HTTP '+r.status+').');return r.blob();
-}
 async function odThumbnail(id){
  if(od.thumbnails.has(id))return od.thumbnails.get(id);
  const promise=(async()=>{const j=await odGraph(odItem(id)+'/thumbnails?$select=medium');const u=j?.value?.[0]?.medium?.url;if(!u||new URL(u).protocol!=='https:')return null;return u})().catch(()=>null);
@@ -505,37 +612,50 @@ async function odWriteCatalog(handle,serialized){
  if(!done?.id||!done.eTag)throw Error('OneDrive não confirmou o catálogo. Reabra a raiz antes de salvar novamente.');
  handle.etag=done.eTag;catalogBaseline=serialized;
 }
+let cloudScanActive=false;
+function cloudProgress(message){status(message);$('scanText').textContent=message;odMsg(message);}
+function scanUI(on){cloudScanActive=on;$('scanInfo').hidden=!on;$('odCancelScan').hidden=!on;$('odUse').disabled=on;$('odLast').disabled=on||!odPrefs().rootId;$('odUp').disabled=on||od.browse.length<=1;$('odDisconnect').disabled=on;for(const b of $('odFolders').querySelectorAll('button'))b.disabled=on;}
+function cancelCloudScan(){if(!cloudScanActive)return;scanSerial++;scanUI(false);setBusy(false);status('Leitura cancelada. A biblioteca anterior foi preservada.');odMsg('Leitura cancelada. Selecione outra raiz.');}
+$('scanStop').onclick=$('odCancelScan').onclick=cancelCloudScan;
 async function odScan(id,prefix,out,dirs,serial){
- const stack=[{id,prefix}],visited=new Set();
- while(stack.length){
+ const queue=[{id,prefix}],visited=new Set();let head=0,done=0;
+ while(head<queue.length){
   if(serial!==scanSerial)throw Error('Leitura cancelada.');
-  const f=stack.pop();if(visited.has(f.id))continue;visited.add(f.id);
-  const children=await odChildren(f.id);
-  for(const i of children){
-   if(typeof i.name!=='string'||relativeRef(i.name)!==i.name||i.name.includes('/'))continue;
-   const p=f.prefix+i.name;
-   if(odAllowedFolder(i)){dirs.add(p);stack.push({id:i.id,prefix:p+'/'});continue}
-   if(i.remoteItem||!i.file)continue;
-   const kind=classify(i.name);if(kind)out.push({path:p,name:i.name,kind,size:Number(i.size)||0,modified:Date.parse(i.lastModifiedDateTime)||0,cloudId:i.id});
+  const batch=[];while(head<queue.length&&batch.length<4){const f=queue[head++];if(!visited.has(f.id)){visited.add(f.id);batch.push(f);}}
+  const results=await Promise.allSettled(batch.map(f=>odChildren(f.id)));
+  if(serial!==scanSerial)throw Error('Leitura cancelada.');
+  for(const [index,result] of results.entries()){
+   const f=batch[index];if(result.status==='rejected')throw result.reason;
+   for(const i of result.value){
+    if(typeof i.name!=='string'||relativeRef(i.name)!==i.name||i.name.includes('/'))continue;
+    const p=f.prefix+i.name;
+    if(odAllowedFolder(i)){dirs.add(p);queue.push({id:i.id,prefix:p+'/'});continue;}
+    if(i.remoteItem||!i.file)continue;
+    const kind=classify(i.name);if(kind)out.push({path:p,name:i.name,kind,size:Number(i.size)||0,modified:Date.parse(i.lastModifiedDateTime)||0,cloudId:i.id,webUrl:i.webUrl||''});
+   }
+   done++;
   }
-  if(visited.size>25000||out.length>100000)throw Error('Raiz muito ampla. Selecione uma pasta menor.');
-  status('OneDrive · '+out.length+' mídias · '+dirs.size+' pastas identificadas…');
+  if(visited.size>25000||out.length>100000||queue.length>25000)throw Error('Raiz muito ampla. Selecione uma pasta menor.');
+  cloudProgress('OneDrive · '+done+' / '+queue.length+' pastas conhecidas percorridas · '+out.length+' mídias localizadas');
+  await new Promise(r=>setTimeout(r,0));
  }
 }
 async function odLoadRoot(id,name,refresh=false){
- if(busy)return false;setBusy(true);const serial=++scanSerial;scanSkipped=0;
- status('OneDrive · lendo '+name+'…');
+ if(busy)return false;setBusy(true);const serial=++scanSerial;scanSkipped=0;scanUI(true);
+ cloudProgress('OneDrive · lendo catálogo de '+name+'…');
  try{
   const {cat,raw,item}=await odReadCatalog(id),out=[],dirs=new Set();
+  if(serial!==scanSerial)return false;
   await odScan(id,'',out,dirs,serial);
   if(serial!==scanSerial)return false;
-  od.thumbnails.clear();
+  od.thumbnails.clear();pageIndex=0;scanUI(false);
   const handle={cloud:true,id,name,etag:item?.eTag||null};
   install(out,cat,'OneDrive / '+name,handle,refresh,dirs,raw);
   odSetPrefs({rootId:id,rootName:name,lastMode:'cloud'});odUI();
   if($('cloudDialog').open)$('cloudDialog').close();
+  notify('OneDrive: '+out.length+' mídias e '+dirs.size+' pastas carregadas.');
   return true;
- }catch(e){setBusy(false);status('Não foi possível abrir a raiz OneDrive.');odMsg(e.message,true);notify('OneDrive: '+e.message);return false}
+ }catch(e){if(serial!==scanSerial)return false;scanUI(false);setBusy(false);status('Não foi possível abrir a raiz OneDrive.');odMsg(mediaError(e),true);notify('OneDrive: '+mediaError(e));return false}
 }
 async function odBrowseRoot(){
  if(od.browsing)return;od.browsing=true;
@@ -550,7 +670,7 @@ async function odRenderBrowse(){
  try{
   const folders=(await odChildren(here.id)).filter(odAllowedFolder).sort((a,b)=>collator.compare(a.name,b.name));
   $('odFolders').replaceChildren();
-  for(const i of folders){const b=make('button','od-folder','📁 '+i.name+'  ›');b.onclick=async()=>{if(od.browsing)return;od.browsing=true;od.browse.push({id:i.id,name:i.name});try{await odRenderBrowse()}finally{od.browsing=false}};$('odFolders').append(b)}
+  for(const i of folders){const b=make('button','od-folder','📁 '+i.name+'  ›');b.onclick=async()=>{if(od.browsing||busy)return;od.browsing=true;od.browse.push({id:i.id,name:i.name});try{await odRenderBrowse()}finally{od.browsing=false}};$('odFolders').append(b)}
   if(!folders.length)$('odFolders').append(make('div','muted','Nenhuma subpasta nesta localização.'));
   $('odUse').disabled=false;$('odLast').disabled=!odPrefs().rootId;
   odMsg('Selecione uma pasta ou utilize esta como raiz da biblioteca.');
@@ -590,10 +710,187 @@ async function odInit(){
 }
 $('cloudConnect').onclick=odOpen;$('odLogin').onclick=()=>{odMsg('Conectando…');odLogin().catch(e=>odMsg(e.message,true))};
 $('odDisconnect').onclick=odDisconnect;
-$('odUp').onclick=async()=>{if(od.browsing||od.browse.length<=1)return;od.browsing=true;od.browse.pop();try{await odRenderBrowse()}finally{od.browsing=false}};
+$('odUp').onclick=async()=>{if(busy||od.browsing||od.browse.length<=1)return;od.browsing=true;od.browse.pop();try{await odRenderBrowse()}finally{od.browsing=false}};
 $('odUse').onclick=()=>{const f=od.browse.at(-1);if(f)void odSelectRoot(f.id,od.browse.length>1?od.browse.slice(1).map(x=>x.name).join(' / '):'Raiz')};
 $('odLast').onclick=()=>{const p=odPrefs();if(p.rootId)void odSelectRoot(p.rootId,p.rootName||'Raiz anterior')};
 $('odCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('odRedirect').value);odMsg('URI copiada.')}catch{$('odRedirect').select();odMsg('Copie o endereço selecionado com Ctrl+C.')}};
+
+// Editor autônomo: Canvas 2D, Web Audio e MediaRecorder. Não há servidor nem IA embutida.
+const ed={kind:null,name:'',url:null,musicURL:null,angle:0,flipX:1,flipY:1,epoch:0,run:null,raf:0,audio:null,music:null,blob:null};
+let edV=$('edVideo');const edI=$('edImg'),edC=$('edCanvas');
+const edMsg=s=>$('edStatus').textContent=s;
+const edNum=id=>Number($(id).value);
+const edBase=()=>ed.name.replace(/\.[^.]+$/,'')||'midia';
+const edMime=()=>ed.kind==='video'?'video':'photo';
+function edTime(n){return Number.isFinite(n)?Math.floor(n/60)+':'+(n%60).toFixed(2).padStart(5,'0'):'—'}
+function edSourceSize(){return ed.kind==='photo'?[edI.naturalWidth,edI.naturalHeight]:[edV.videoWidth,edV.videoHeight]}
+function edGeometry(sw,sh,l,r,t,b,angle,maxEdge){
+ if(!sw||!sh)throw Error('Dimensões indisponíveis.');
+ if([l,r,t,b].some(x=>!Number.isFinite(x)||x<0||x>90)||l+r>=99||t+b>=99)throw Error('O recorte deve manter pelo menos 1% da imagem.');
+ const sx=Math.round(sw*l/100),sy=Math.round(sh*t/100),cw=Math.max(1,Math.round(sw*(1-(l+r)/100))),ch=Math.max(1,Math.round(sh*(1-(t+b)/100)));
+ const swap=Math.abs(angle%180)===90,scale=Math.min(1,maxEdge/Math.max(cw,ch));
+ const dw=Math.max(1,Math.round(cw*scale)),dh=Math.max(1,Math.round(ch*scale));
+ return {sx,sy,cw:Math.min(cw,sw-sx),ch:Math.min(ch,sh-sy),dw,dh,w:swap?dh:dw,h:swap?dw:dh};
+}
+function edSettings(){
+ const [sw,sh]=edSourceSize(),cap=ed.kind==='video'?1920:4096,sel=edNum('edSize')||cap;
+ return edGeometry(sw,sh,edNum('edCropL'),edNum('edCropR'),edNum('edCropT'),edNum('edCropB'),ed.angle,Math.min(sel,cap));
+}
+function edDraw(){
+ if(!ed.kind)return false;
+ const src=ed.kind==='photo'?edI:edV;if(ed.kind==='video'&&edV.readyState<2)return false;
+ const g=edSettings();
+ if(edC.width!==g.w||edC.height!==g.h){edC.width=g.w;edC.height=g.h;}
+ const ctx=edC.getContext('2d');if(!ctx)throw Error('Canvas indisponível.');
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,g.w,g.h);
+ if(ed.kind==='video'){ctx.fillStyle='#000';ctx.fillRect(0,0,g.w,g.h);}
+ ctx.filter='brightness('+edNum('edBright')+'%) contrast('+edNum('edContrast')+'%) saturate('+edNum('edSat')+'%) sepia('+edNum('edSepia')+'%) grayscale('+($('edGray').checked?100:0)+'%)';
+ ctx.translate(g.w/2,g.h/2);ctx.rotate(ed.angle*Math.PI/180);ctx.scale(ed.flipX,ed.flipY);
+ ctx.drawImage(src,g.sx,g.sy,g.cw,g.ch,-g.dw/2,-g.dh/2,g.dw,g.dh);ctx.restore();
+ edC.hidden=false;return true;
+}
+function edAdjust(){
+ for(const [id,out] of [['edBright','edBrightVal'],['edContrast','edContrastVal'],['edSat','edSatVal'],['edSepia','edSepiaVal']])$(out).textContent=$(id).value+'%';
+ if(!ed.kind)return;
+ try{edDraw();edMsg(ed.name+' · Saída '+edC.width+' × '+edC.height+' px');}catch(e){edMsg(e.message);}
+}
+function edResetSettings(){
+ ed.angle=0;ed.flipX=ed.flipY=1;
+ for(const [id,value] of Object.entries({edCropL:0,edCropR:0,edCropT:0,edCropB:0,edBright:100,edContrast:100,edSat:100,edSepia:0,edSpeed:1,edSize:0}))$(id).value=String(value);
+ if(ed.kind==='video'){$('edStart').value='0';$('edEnd').value=String(edV.duration||0);edV.playbackRate=1;}
+ $('edGray').checked=false;$('edMute').checked=false;edV.muted=false;if(ed.audio)ed.audio.gain.gain.value=1;
+ edAdjust();
+}
+function edCleanup(){
+ ed.epoch++;cancelAnimationFrame(ed.raf);ed.raf=0;
+ edV.pause();edV.removeAttribute('src');edV.load();edI.removeAttribute('src');
+ if(ed.audio){ed.audio.ctx.close().catch(()=>{});ed.audio=null;const fresh=edV.cloneNode(false);edV.replaceWith(fresh);edV=fresh;}
+ if(ed.music){ed.music.pause();ed.music.removeAttribute('src');ed.music=null;}
+ for(const url of [ed.url,ed.musicURL])if(url)URL.revokeObjectURL(url);
+ ed.url=ed.musicURL=null;ed.lastTime=-1;ed.kind=null;ed.blob=null;edI.hidden=edV.hidden=edC.hidden=true;$('edEmpty').hidden=false;$('edMusic').value='';$('edExport').disabled=true;$('edFrame').disabled=true;
+ $('edTransport').hidden=$('edVideoOptions').hidden=true;$('edPhotoOptions').hidden=false;
+}
+function edWait(el,event,ready,ms=30000){
+ if(ready())return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+  let timer;const done=()=>{clearTimeout(timer);el.removeEventListener(event,ok);el.removeEventListener('error',bad)},ok=()=>{if(ready()){done();resolve()}},bad=()=>{done();reject(Error('Formato ou codec não suportado pelo navegador.'))};
+  el.addEventListener(event,ok);el.addEventListener('error',bad);
+  timer=setTimeout(()=>{done();reject(Error('Tempo limite de leitura. Tente abrir uma cópia local.'))},ms);
+ });
+}
+async function edLoad(file,name,kind,token){
+ if(!file||!file.size)throw Error('Arquivo vazio.');
+ if(token!==ed.epoch)return;
+ if(!kind)throw Error('Formato não reconhecido.');
+ if(file.size>768*1024*1024)throw Error('Para evitar falta de memória, abra um arquivo de até 768 MiB neste editor.');
+ ed.kind=kind;ed.name=name;ed.blob=file;ed.url=URL.createObjectURL(file);$('edName').textContent=name;
+ $('edEmpty').hidden=true;edI.hidden=kind!=='photo';edV.hidden=kind!=='video';$('edTransport').hidden=$('edVideoOptions').hidden=kind!=='video';$('edPhotoOptions').hidden=kind!=='photo';
+ if(kind==='photo'){edI.src=ed.url;await edWait(edI,'load',()=>edI.complete&&!!edI.naturalWidth);}
+ else{edV.src=ed.url;edV.load();await edWait(edV,'loadeddata',()=>edV.readyState>=2&&edV.videoWidth>0);if(!Number.isFinite(edV.duration))throw Error('Vídeo sem duração conhecida.');$('edSeek').max=String(edV.duration);}
+ if(token!==ed.epoch)return;
+ edResetSettings();$('edExport').disabled=false;$('edFrame').disabled=false;edTick();
+}
+async function edOpenItem(i){
+ if(ed.run)return;
+ if(!$('editDialog').open){stopSlides();$('viewerMedia').querySelector('video')?.pause();$('editDialog').showModal();}
+ edCleanup();const token=ed.epoch;edMsg(i?'Abrindo '+i.name+'…':'Abra uma foto ou um vídeo local.');
+ if(!i)return;
+ try{if(i.size>768*1024*1024)throw Error('Mídia maior que o limite de 768 MiB para edição no navegador.');const f=await fileOf(i);await edLoad(f,i.name,i.kind,token);}
+ catch(e){if(token===ed.epoch){edMsg('Não foi possível preparar a edição: '+mediaError(e)+'. Use Abrir arquivo para selecionar uma cópia local.');}}
+}
+function edTick(){
+ cancelAnimationFrame(ed.raf);
+ if(!$('editDialog').open||ed.kind!=='video')return;
+ try{if(edV.readyState>=2){if(ed.lastTime!==edV.currentTime){edDraw();ed.lastTime=edV.currentTime;}$('edSeek').value=String(edV.currentTime);$('edClock').textContent=edTime(edV.currentTime)+' / '+edTime(edV.duration);$('edPlay').textContent=edV.paused?'▶':'Ⅱ';}}
+ catch(e){if(!ed.run)edMsg(e.message);else{ed.run.error=e;ed.run.cancel=true;edStopRecording();}}
+ if(ed.run){const r=ed.run;if(r.started){$('edProgress').value=Math.min(1,Math.max(0,(edV.currentTime-r.start)/(r.end-r.start)));if(r.lastMediaTime!==edV.currentTime){r.lastMediaTime=edV.currentTime;r.lastAdvance=performance.now();}else if(performance.now()-(r.lastAdvance||performance.now())>20000){r.error=Error('O vídeo parou de avançar durante a exportação.');r.cancel=true;}if(edV.currentTime>=r.end-.015||edV.ended||r.cancel)edStopRecording();}}
+ ed.raf=requestAnimationFrame(edTick);
+}
+function edSeek(time){
+ if(ed.kind!=='video'||ed.run)return;
+ edV.pause();edV.currentTime=Math.max(0,Math.min(Math.max(0,edV.duration-.001),Number(time)||0));edDraw();
+}
+function edCanvasBlob(type='image/png'){return new Promise((resolve,reject)=>edC.toBlob(b=>b?resolve(b):reject(Error('Não foi possível exportar imagem.')),type,.94));}
+async function edPhotoExport(frame=false){
+ try{if(!edDraw())throw Error('Abra uma mídia primeiro.');const type=frame?'image/png':$('edFormat').value,b=await edCanvasBlob(type);
+ const ext=b.type==='image/jpeg'?'jpg':b.type==='image/webp'?'webp':'png';
+ download(b,edBase()+(frame?'-quadro':'-editada')+'.'+ext);edMsg('Cópia exportada. Original preservado.');}
+ catch(e){edMsg(e.message)}
+}
+function edLock(on){
+ for(const node of $('editDialog').querySelectorAll('input,select,button'))if(node.id!=='edCancel')node.disabled=on;
+ $('edCancel').hidden=!on;$('edProgress').hidden=!on;
+}
+function edRecorderType(){
+ const options=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+ return options.find(x=>MediaRecorder.isTypeSupported(x))||'';
+}
+async function edGetAudio(){
+ const ctxClass=window.AudioContext||window.webkitAudioContext;
+ if(!ctxClass)throw Error('Web Audio não disponível; use remoção de áudio ou outro navegador.');
+ if(!ed.audio||ed.audio.ctx.state==='closed'){
+  const ctx=new ctxClass(),src=ctx.createMediaElementSource(edV),gain=ctx.createGain(),dest=ctx.createMediaStreamDestination();
+  src.connect(gain);gain.connect(dest);gain.connect(ctx.destination);ed.audio={ctx,gain,dest,musicSource:null,musicGain:null};
+ }
+ await ed.audio.ctx.resume();
+ ed.audio.gain.gain.value=$('edMute').checked?0:1;
+ // HTMLMediaElement.muted não é aplicado de modo uniforme ao Web Audio; ganho controla a mistura.
+ edV.muted=false;
+ if(ed.music){
+  if(!ed.audio.musicSource){const gain=ed.audio.ctx.createGain(),src=ed.audio.ctx.createMediaElementSource(ed.music);src.connect(gain);gain.connect(ed.audio.dest);gain.connect(ed.audio.ctx.destination);ed.audio.musicSource=src;ed.audio.musicGain=gain;}
+  ed.audio.musicGain.gain.value=edNum('edMusicVol')/100;
+ }
+ return ed.audio.dest.stream.getAudioTracks();
+}
+function edStopRecording(){
+ const r=ed.run;if(!r||r.stopping)return;r.stopping=true;edV.pause();ed.music?.pause();
+ if(r.recorder&&r.recorder.state!=='inactive')r.recorder.stop();else if(!r.recorder)r.cancel=true;
+}
+async function edExportVideo(){
+ if(ed.kind!=='video'||ed.run)return;
+ if(typeof MediaRecorder!=='function'||typeof edC.captureStream!=='function'){edMsg('Seu navegador não oferece MediaRecorder/Canvas captureStream. Use Edge ou Chrome.');return;}
+ const start=edNum('edStart'),end=edNum('edEnd'),speed=edNum('edSpeed');
+ if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end>edV.duration+.02||end-start<.1||speed<=0){edMsg('Informe início e fim válidos (mínimo de 0,1 s).');return;}
+ if((end-start)/speed>600){edMsg('Limite da exportação no navegador: 10 minutos por trecho.');return;}
+ const type=edRecorderType();if(!type){edMsg('Nenhum formato de gravação suportado.');return;}
+ const r={start,end,cancel:false,stopping:false,started:false,recorder:null,stream:null,error:null,bytes:0};ed.run=r;edLock(true);$('edProgress').value=0;
+ let track;
+ try{
+  edV.pause();edV.playbackRate=speed;
+  const tracks=(!$('edMute').checked||ed.music)?await edGetAudio():[];
+  if(r.cancel)throw Error('Cancelado.');
+  edV.currentTime=start;await edWait(edV,'seeked',()=>!edV.seeking&&edV.readyState>=2);
+  if(!edDraw())throw Error('Quadro inicial indisponível.');
+  r.stream=edC.captureStream(30);track=r.stream.getVideoTracks()[0];if(!track)throw Error('Não foi possível capturar vídeo.');
+  for(const t of tracks)r.stream.addTrack(t);
+  r.recorder=new MediaRecorder(r.stream,{mimeType:type,videoBitsPerSecond:Math.min(8000000,Math.max(1500000,edC.width*edC.height*4)),audioBitsPerSecond:128000});
+  const chunks=[];
+  const result=new Promise((resolve,reject)=>{
+   r.recorder.ondataavailable=e=>{if(e.data.size){r.bytes+=e.data.size;if(r.bytes>768*1024*1024){r.error=Error('Saída superior ao limite de 768 MiB.');r.cancel=true;edStopRecording();}else chunks.push(e.data);}};
+   r.recorder.onerror=e=>{r.error=e.error||Error('Falha do gravador.');r.cancel=true;edStopRecording();};
+   r.recorder.onstop=()=>r.cancel?reject(r.error||Error('Exportação cancelada.')):resolve(new Blob(chunks,{type:r.recorder.mimeType||type}));
+  });result.catch(()=>{});
+  if(r.cancel)throw Error('Cancelado.');
+  if(ed.music){ed.music.currentTime=0;ed.music.loop=$('edMusicLoop').checked;await ed.music.play();}
+  if(r.cancel)throw Error('Cancelado.');
+  r.recorder.start(1000);r.started=true;
+  await edV.play();edMsg('Exportando em tempo real… mantenha esta aba visível.');edTick();
+  const blob=await result;if(!blob.size)throw Error('O gravador retornou arquivo vazio.');
+  download(blob,edBase()+'-editado.'+(blob.type.includes('mp4')?'mp4':'webm'));edMsg('Vídeo exportado. Original preservado.');
+ }catch(e){r.cancel=true;edStopRecording();edMsg('Exportação: '+e.message);}
+ finally{edV.pause();ed.music?.pause();track?.stop();ed.run=null;edLock(false);$('edCancel').hidden=true;$('edProgress').hidden=true;edV.muted=$('edMute').checked;}
+}
+$('edOpen').onclick=()=>$('edFile').click();$('edFile').onchange=async()=>{const f=$('edFile').files[0];if(!f)return;edCleanup();const token=ed.epoch;edMsg('Lendo '+f.name+'…');try{await edLoad(f,f.name,classify(f.name)||(f.type.startsWith('image/')?'photo':f.type.startsWith('video/')?'video':null),token);}catch(e){edMsg(e.message)}$('edFile').value='';};
+$('edClose').onclick=()=>{if(!ed.run)$('editDialog').close();};$('editDialog').addEventListener('cancel',e=>{if(ed.run){e.preventDefault();edMsg('Cancele a exportação antes de fechar.');}});$('editDialog').onclose=edCleanup;
+$('edLeft').onclick=()=>{ed.angle=(ed.angle-90)%360;edAdjust()};$('edRight').onclick=()=>{ed.angle=(ed.angle+90)%360;edAdjust()};$('edFlipX').onclick=()=>{ed.flipX*=-1;edAdjust()};$('edFlipY').onclick=()=>{ed.flipY*=-1;edAdjust()};
+for(const id of ['edSize','edCropL','edCropR','edCropT','edCropB','edBright','edContrast','edSat','edSepia','edGray'])$(id).oninput=edAdjust;
+$('edAuto').onclick=()=>{$('edBright').value='105';$('edContrast').value='110';$('edSat').value='108';edAdjust()};$('edReset').onclick=edResetSettings;
+$('edPlay').onclick=()=>{if(ed.kind==='video'&&!ed.run){if(edV.paused)edV.play().catch(e=>edMsg(e.message));else edV.pause();}};$('edSeek').oninput=()=>edSeek(edNum('edSeek'));$('edBack').onclick=()=>edSeek(edV.currentTime-1/30);$('edFwd').onclick=()=>edSeek(edV.currentTime+1/30);
+$('edMarkStart').onclick=()=>{$('edStart').value=edV.currentTime.toFixed(2)};$('edMarkEnd').onclick=()=>{$('edEnd').value=edV.currentTime.toFixed(2)};$('edSpeed').onchange=()=>edV.playbackRate=edNum('edSpeed');$('edMute').onchange=()=>{edV.muted=$('edMute').checked;if(ed.audio)ed.audio.gain.gain.value=$('edMute').checked?0:1};
+$('edMusic').onchange=()=>{const f=$('edMusic').files[0];if(ed.music){ed.music.pause();ed.music.removeAttribute('src');}if(ed.musicURL)URL.revokeObjectURL(ed.musicURL);ed.audio?.musicSource?.disconnect();if(ed.audio){ed.audio.musicSource=null;ed.audio.musicGain=null;}ed.music=null;ed.musicURL=null;if(f){ed.musicURL=URL.createObjectURL(f);ed.music=new Audio(ed.musicURL);ed.music.preload='auto';}edMsg(f?'Trilha selecionada: '+f.name:'Trilha removida.');};
+$('edExport').onclick=()=>ed.kind==='video'?edExportVideo():edPhotoExport();$('edFrame').onclick=()=>edPhotoExport(true);$('edCancel').onclick=()=>{if(ed.run){ed.run.cancel=true;edStopRecording();edMsg('Cancelando…');}};
+$('editorOpen').onclick=()=>edOpenItem(null);$('viewerEdit').onclick=()=>edOpenItem(viewerList[viewerPos]);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ed.run){ed.run.cancel=true;ed.run.error=Error('A aba ficou oculta; exportação interrompida para evitar quadros congelados.');edStopRecording();}});
 
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});let hiddenByPreference=innerWidth<=550;try{const v=localStorage.getItem('CBTMediaSidebarHidden');if(v!==null)hiddenByPreference=v==='1'}catch{}setSidebarHidden(hiddenByPreference);render();void odInit();
 </script>
