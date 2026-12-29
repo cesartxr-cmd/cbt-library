@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="cbt-library" content="1.1">
-    <title>CBT Biblioteca Digital V3.4</title>
+    <title>CBT Biblioteca Digital V3.4 R1</title>
     <style>
         /* Interface responsiva: madeira escura, lombadas e estantes. */
         :root {
@@ -368,9 +368,9 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
 </head>
 <body>
     <header class="topbar compact-bar">
-        <div class="brand" title="CBT Biblioteca Digital V3.4">
+        <div class="brand" title="CBT Biblioteca Digital V3.4 R1">
             <div class="brand-mark" data-icon="library"></div>
-            <div><b>CBT Biblioteca Digital</b><small>CBT TECNOLOGIA · V3.4</small></div>
+            <div><b>CBT Biblioteca Digital</b><small>CBT TECNOLOGIA · V3.4 R1</small></div>
         </div>
         <nav class="actions main-actions" aria-label="Gerenciar biblioteca">
             <button id="importBtn" class="primary icononly" title="Incluir livros" aria-label="Incluir livros" data-icon="plus"></button>
@@ -476,11 +476,11 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             <label>Título<input id="detailTitle" required maxlength="300"></label>
             <label>Autor<input id="detailAuthor" maxlength="200"></label>
             <label>Estante<select id="detailCategory" aria-label="Estante"></select></label>
-            <label id="newCategoryRow" hidden>Nova estante<input id="newCategory" maxlength="100" placeholder="Nome da estante"></label>
+            <label id="newCategoryRow" hidden>Nova estante<input id="newCategory" placeholder="Estante/Subestante/..."></label>
             <p class="dlg-text" id="fileDetails"></p>
             <div class="dlg-text">Cópia do livro: acervo local do navegador (IndexedDB).</div>
             <label>Caminho do arquivo original
-                <input id="detailSourcePath" type="text" maxlength="2048" placeholder="Não informado — registre o caminho aqui" autocomplete="off" spellcheck="false">
+                <input id="detailSourcePath" type="text" placeholder="Não informado — registre o caminho aqui" autocomplete="off" spellcheck="false">
                 <small class="path-help">O navegador não informa o caminho completo ao importar. Este campo é opcional e não altera o arquivo original.</small>
             </label>
             <div class="dlg-actions">
@@ -603,7 +603,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
     <dialog id="shelfEditDialog">
         <h2 id="shelfEditTitle">Nova estante</h2>
         <form id="shelfEditForm">
-            <label>Caminho da estante (até 3 níveis, separados por /)<input id="shelfEditName" required maxlength="300" autocomplete="off"></label>
+            <label>Caminho da estante (níveis separados por /)<input id="shelfEditName" required autocomplete="off"></label>
             <p id="shelfEditError" class="dlg-text" role="status" hidden></p>
             <div class="dlg-actions">
                 <button type="button" id="shelfEditDelete" class="danger" hidden>Excluir estante</button>
@@ -614,7 +614,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
     </dialog>
     <dialog id="folderDialog" aria-labelledby="folderTitle">
         <h2 id="folderTitle">Acervo offline por pastas</h2>
-        <p class="dlg-text">Escolha a pasta Livros (ou BLBTA que a contém). Cada pasta dentro de Livros é uma estante ou subestante, até três níveis. Livros em pastas mais profundas são exibidos na estante de terceiro nível. Livros na raiz ficam sem estante. Os originais não são movidos.</p>
+        <p class="dlg-text">Escolha a pasta Livros (ou BLBTA que a contém). Cada pasta dentro de Livros é uma estante ou subestante, sem limite de níveis imposto pela biblioteca. A hierarquia completa é mantida. Livros na raiz ficam sem estante. Os originais não são movidos.</p>
         <p class="dlg-text">As capas e projetos são guardados neste navegador por caminho do arquivo. Se BLBTA contiver CATAL.json, as capas com caminho correspondente serão aproveitadas. Alterações offline não sobrescrevem o catálogo do OneDrive. Documentos novos ou modificados pelo editor são cópias no armazenamento do navegador; use Exportar HTML para gravar no disco.</p>
         <p id="folderStatus" role="status"></p>
         <div class="dlg-actions">
@@ -628,7 +628,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
     <input id="folderInput" type="file" webkitdirectory multiple hidden>
     <dialog id="cloudDialog" aria-labelledby="cloudTitle">
         <h2 id="cloudTitle">OneDrive pessoal · BLBTA</h2>
-        <p class="dlg-text">O OneDrive é o acervo central. A biblioteca reconhece EPUB, PDF, HTML e TXT em BLBTA/Livros; cada pasta corresponde a uma estante ou subestante, até três níveis. A estrutura física prevalece sobre o catálogo; carrega apenas o livro aberto. Os originais não são movidos.</p>
+        <p class="dlg-text">O OneDrive é o acervo central. A biblioteca reconhece EPUB, PDF, HTML e TXT em BLBTA/Livros; cada pasta corresponde a uma estante ou subestante, sem limite de níveis imposto pela biblioteca. A estrutura física prevalece sobre o catálogo; carrega apenas o livro aberto. Os originais não são movidos.</p>
         <label>ID do aplicativo Microsoft (cliente)
             <input id="cloudClient" value="830a80ff-2e37-41b4-90e7-62c0a9b7f72a" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
         </label>
@@ -668,7 +668,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         <div class="dlg-text">
             <p><b>Estantes:</b> a caixa Estantes reúne Novo e os nomes existentes. Clique para abrir uma estante; use o botão direito no nome (ou o ícone de edição) para renomear ou excluir sem perder os livros. O ícone de livros mostra o acervo completo; Visão geral abre os armários. Na caixa Organizar, escolha a ordenação por título, autor, formato, recentes ou última leitura; também é possível filtrar por formato. </p><p><b>Visualização:</b> use Zoom −/+ para diminuir ou aumentar as capas e reorganizar as estantes. Ajustar seleciona automaticamente a maior escala até 100% que cabe na área visível; se houver muitos livros, a rolagem vertical será utilizada. Fonte A−/A+ altera independentemente as legendas e o texto das capas geradas; 100% restaura o tamanho original. No modo Ajustar, a escala pode se adaptar à altura disponível.</p>
             <p><b>Incluir:</b> selecione vários arquivos de uma vez ou arraste-os para a estante. No modo local, a biblioteca guarda cópias locais. No modo OneDrive, os novos livros são enviados a BLBTA e o catálogo é compartilhado.</p>
-            <p><b>OneDrive (V3.4):</b> conecte a conta pessoal pelo botão OneDrive, com o ID do aplicativo cadastrado e a página hospedada em HTTPS. O acervo é NUVEM/BLBTA/Livros (caminho configurável); as subpastas formam estantes e subestantes até três níveis. Se Livros não existir, é mantida a estrutura anterior. Os livros são baixados sob demanda, não são duplicados no armazenamento local. Os títulos iniciais vêm do nome; as estantes vêm exclusivamente das subpastas quando Livros existe. O CATAL.json preserva títulos, capas e posições, sem reclassificar ou ocultar arquivos existentes. O botão de atualização relê o acervo. É feita atualização periódica quando a biblioteca está visível e não está em leitura ou edição. No modo por pastas, mova os arquivos no OneDrive para mudar sua estante; Salvar no acervo no editor atualiza o HTML original do OneDrive após autorização. O modo local e o modo OneDrive mantêm acervos separados.</p>
+            <p><b>OneDrive (V3.4 R1):</b> conecte a conta pessoal pelo botão OneDrive, com o ID do aplicativo cadastrado e a página hospedada em HTTPS. O acervo é NUVEM/BLBTA/Livros (caminho configurável); as subpastas formam estantes e subestantes em todos os níveis. Se Livros não existir, é mantida a estrutura anterior. Os livros são baixados sob demanda, não são duplicados no armazenamento local. Os títulos iniciais vêm do nome; as estantes vêm exclusivamente das subpastas quando Livros existe. O CATAL.json preserva títulos, capas e posições, sem reclassificar ou ocultar arquivos existentes. O botão de atualização relê o acervo. É feita atualização periódica quando a biblioteca está visível e não está em leitura ou edição. No modo por pastas, mova os arquivos no OneDrive para mudar sua estante; Salvar no acervo no editor atualiza o HTML original do OneDrive após autorização. O modo local e o modo OneDrive mantêm acervos separados.</p>
             <p><b>Ler:</b> clique na capa. PDF tem navegação por página, EPUB por capítulo e HTML/TXT por rolagem. Use +/− para ajustar a leitura.</p>
             <p><b>Gerenciar:</b> clique em ⋯ para alterar título, autor, estante, capa ou excluir. Use o ícone Selecionar vários livros e marque as capas desejadas; clique no primeiro e, mantendo Shift pressionado, clique no último para selecionar o intervalo inteiro, seguindo a ordem exibida. Esc cancela a seleção e sai do modo de seleção sem modificar os livros. Escolha Classificar ou Excluir selecionados. Há também um botão para selecionar todos os livros visíveis. A exclusão exige confirmação e não afeta os arquivos originais. A tela Gerenciar livro indica a cópia local e permite registrar o caminho original; o caminho informado também integra o backup.</p>
             <p><b>Editor de capas:</b> Gerenciar livro → Alterar capa abre a capa atual. Arraste a imagem ou os textos, ajuste fonte, cor, tamanho e alinhamento e confira a prévia. Salvar na estante atualiza o livro diretamente; Salvar JPG grava um arquivo .jpg. A opção JPG reeditável inclui a imagem de origem e os textos nos metadados do arquivo, permitindo reabrir as camadas. JPGs comuns têm o texto incorporado à imagem e não permitem editar separadamente as letras originais. O backup preserva os projetos de capa.</p>
@@ -1249,7 +1249,8 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         const META_KEYS=['title','author','category','cover','autoCover','coverProject','sourcePath','added','lastRead','position','scroll','percent','zoom','hidden'];
         const PROGRESS_KEYS=['lastRead','position','scroll','percent','zoom'];
         function catalogValue(key,value){
-            if(['title','author','category','sourcePath'].includes(key))return typeof value==='string'?value.slice(0,2048):'';
+            if(['category','sourcePath'].includes(key))return typeof value==='string'?value:'';
+            if(['title','author'].includes(key))return typeof value==='string'?value.slice(0,2048):'';
             if(key==='cover'||key==='autoCover')return typeof value==='string'&&/^data:image\/(?:jpeg|png|gif|webp);base64,/i.test(value)?value:'';
             if(key==='coverProject')return value&&typeof value==='object'?ceNormalizeProject(value):null;
             if(key==='hidden')return value===true;
@@ -1265,7 +1266,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                 throw Error(CLOUD_CATALOG+' já existe, mas não é um catálogo CBT compatível. Nenhum arquivo será sobrescrito.');
             const records=new Map();
             for(const row of value.records)if(row&&typeof row.id==='string'&&row.id.length<=256)records.set(row.id,cleanMeta(row));
-            return {records,shelves:[...new Set(value.shelves.filter(s=>typeof s==='string'&&s.trim()&&s!=='__none__').map(s=>s.slice(0,2048)))]};
+            return {records,shelves:[...new Set(value.shelves.filter(s=>typeof s==='string'&&s.trim()&&s!=='__none__'))]};
         }
         function emptyCatalog(){return {records:new Map(),shelves:[]};}
         async function readCatalog(children=null){
@@ -1302,18 +1303,27 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         }
         const isBookFile=name=>!!formatOf(name)&&!/^cbt_(?:library|html_editor|media_library)/i.test(name);
         const folderLabel=name=>name==='__none__'||name==='__cbt_new_category__'?'Pasta '+name:name;
-        const SHELF_DEPTH=3;
         const shelfParts=value=>String(value||'').split('/').filter(Boolean);
-        const shelfPath=parts=>parts.slice(0,SHELF_DEPTH).map(folderLabel).join('/');
+        const shelfPath=parts=>parts.map(folderLabel).join('/');
         const shelfParent=name=>shelfParts(name).slice(0,-1).join('/');
         const shelfLeaf=name=>shelfParts(name).at(-1)||'';
         const shelfInside=(category,ancestor)=>category===ancestor||String(category||'').startsWith(ancestor+'/');
         const shelfDisplay=name=>String(name||'').split('/').join(' › ');
         function shelfAncestors(name){const parts=shelfParts(name);return parts.map((_,i)=>parts.slice(0,i+1).join('/'));}
-        function shelfTreeNames(values){return [...new Set(values.filter(Boolean).flatMap(shelfAncestors))].sort((a,b)=>a.localeCompare(b,'pt-BR'));}
+        function shelfTreeNames(values){
+            const paths=[...new Set(values.filter(v=>typeof v==='string'&&v).flatMap(shelfAncestors))];
+            const parts=new Map(paths.map(p=>[p,shelfParts(p)]));
+            return paths.sort((a,b)=>{
+                const x=parts.get(a),y=parts.get(b);
+                for(let i=0;i<Math.min(x.length,y.length);i++){
+                    if(x[i]!==y[i])return x[i].localeCompare(y[i],'pt-BR')||(x[i]<y[i]?-1:1);
+                }
+                return x.length-y.length;
+            });
+        }
         function directShelves(parent='',names=shelfList()){return names.filter(n=>shelfParent(n)===parent);}
         function shelfGroup(name,list=books){return list.filter(b=>!name||(name==='__none__'?!b.category:shelfInside(b.category,name)));}
-        function validShelfName(name){const parts=String(name).split('/');return parts.length<=SHELF_DEPTH&&parts.every(p=>p.trim()&&p.trim()!=='__none__'&&p.trim()!=='__cbt_new_category__'&&p.trim()!=='.'&&p.trim()!=='..');}
+        function validShelfName(name){const parts=String(name).split('/');return parts.every(p=>p.trim()&&p.trim()!=='__none__'&&p.trim()!=='__cbt_new_category__'&&p.trim()!=='.'&&p.trim()!=='..');}
         async function scanCloud(root,rootChildren=null){
             const found=[],seen=new Set(),topItems=rootChildren||await graphChildren(root.id);
             const livros=topItems.find(f=>f.folder&&f.name.toLocaleLowerCase('pt-BR')==='livros');
@@ -1326,7 +1336,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                 for(const f of children){
                     if(f.folder){if(!physical&&id===root.id&&/^arquivo$/i.test(f.name))continue;
                         const next=[...parts,f.name],key=shelfPath(next);
-                        if(physical&&next.length<=SHELF_DEPTH){folderMap.set(key,f.id);folderPaths.set(key,next.join('/'));}
+                        if(physical){folderMap.set(key,f.id);folderPaths.set(key,next.join('/'));}
                         await walk(f.id,path+'/'+f.name,next);continue;}
                     if(!f.file||!isBookFile(f.name))continue;
                     const top=physical?shelfPath(parts):(parts.length?folderLabel(parts[0]):'');
@@ -2073,7 +2083,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                         // Pequena pausa permite atualizar a mensagem antes de processar o arquivo.
                         await delay(10);
                         const meta=await inspectFile(f,f.name,format);
-                        await saveBook({id:uid(),name:f.name,format,blob:f,...meta,sourcePath:String(f.webkitRelativePath||'').slice(0,2048),category:($('category').value==='__none__'?'':$('category').value),cover:'',added:Date.now(),lastRead:0,position:0,scroll:0,percent:0});
+                        await saveBook({id:uid(),name:f.name,format,blob:f,...meta,sourcePath:String(f.webkitRelativePath||''),category:($('category').value==='__none__'?'':$('category').value),cover:'',added:Date.now(),lastRead:0,position:0,scroll:0,percent:0});
                         added++;
                     } catch(e) {failures.push(f.name+': '+e.message);}
                 }
@@ -2307,8 +2317,9 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             for(const name of shelfList()){
                 const row=el('div','combo-row');
                 const depth=shelfParts(name).length;
-                const btn=comboButton((depth>1?'↳ ':'')+shelfLeaf(name),!roomMode&&selectedName()===name,()=>selectShelf(name));
-                btn.style.paddingLeft=(10+(depth-1)*17)+'px';
+                const btn=comboButton((depth>1?'↳ ':'')+shelfLeaf(name)+(depth>5?' · nível '+depth:''),!roomMode&&selectedName()===name,()=>selectShelf(name));
+                btn.style.paddingLeft=(10+Math.min(depth-1,4)*17)+'px';
+                btn.setAttribute('aria-label',shelfDisplay(name));
                 btn.title=shelfDisplay(name)+' · botão direito para editar o nome';
                 const edit=el('button','rename-shortcut');edit.type='button';edit.innerHTML=icon('edit');
                 edit.title='Editar nome de '+name;edit.setAttribute('aria-label',edit.title);
@@ -2389,7 +2400,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
         $('shelfEditForm').onsubmit=async e=>{
             e.preventDefault();if(savingShelf)return;
             const name=$('shelfEditName').value.split('/').map(p=>p.trim()).join('/');
-            if(!validShelfName(name)){shelfEditError('Informe um caminho válido de até três níveis, separados por /.');return;}
+            if(!validShelfName(name)){shelfEditError('Informe um caminho válido, com níveis separados por /.');return;}
             if(shelfList().some(n=>n!==editingShelf&&n.localeCompare(name,'pt-BR',{sensitivity:'base'})===0)){
                 shelfEditError('Já existe uma estante com esse nome.');return;
             }
@@ -3012,9 +3023,9 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
             e.preventDefault();
             const b=books.find(x=>x.id===detailId);if(!b)return;
             const category=$('detailCategory').value===NEW_CATEGORY?$('newCategory').value.split('/').map(p=>p.trim()).join('/'):$('detailCategory').value;
-            if($('detailCategory').value===NEW_CATEGORY&&!validShelfName(category)){toast('Informe um caminho válido de até três níveis, separados por /.');return;}
+            if($('detailCategory').value===NEW_CATEGORY&&!validShelfName(category)){toast('Informe um caminho válido, com níveis separados por /.');return;}
             try {
-                await saveBook({...b,title:$('detailTitle').value.trim()||b.title,author:$('detailAuthor').value.trim(),category,cover:detailCover,coverProject:detailCover?ceNormalizeProject(detailCoverProject):null,sourcePath:$('detailSourcePath').value.trim().slice(0,2048)});
+                await saveBook({...b,title:$('detailTitle').value.trim()||b.title,author:$('detailAuthor').value.trim(),category,cover:detailCover,coverProject:detailCover?ceNormalizeProject(detailCoverProject):null,sourcePath:$('detailSourcePath').value.trim()});
                 if(category&&!shelfNames.includes(category)){shelfNames.push(category);await storeShelves();}
                 $('details').close();render();toast('Dados do livro atualizados.');
             } catch(e){toast('Não foi possível salvar: '+e.message);}
@@ -3302,7 +3313,7 @@ body.shelf-focus #focusName{margin-right:auto;white-space:nowrap}
                     if(typeof b.id!=='string'||typeof b.name!=='string'||formatOf(b.name)!==b.format||typeof b.title!=='string')throw Error('Registro inválido.');
                     const blob=dataToBlob(b.data);
                     const safeCover=value=>typeof value==='string'&&/^data:image\/(jpeg|png|gif|webp);base64,/i.test(value)?value:'';
-                    records.push({id:b.id,name:b.name,format:b.format,title:b.title,author:String(b.author||''),category:String(b.category||''),sourcePath:typeof b.sourcePath==='string'?b.sourcePath.slice(0,2048):'',cover:safeCover(b.cover),autoCover:safeCover(b.autoCover),coverProject:safeCover(b.cover)?ceNormalizeProject(b.coverProject):null,
+                    records.push({id:b.id,name:b.name,format:b.format,title:b.title,author:String(b.author||''),category:String(b.category||''),sourcePath:typeof b.sourcePath==='string'?b.sourcePath:'',cover:safeCover(b.cover),autoCover:safeCover(b.autoCover),coverProject:safeCover(b.cover)?ceNormalizeProject(b.coverProject):null,
                         added:Number(b.added)||Date.now(),lastRead:Number(b.lastRead)||0,position:Math.max(0,Number(b.position)||0),scroll:Math.max(0,Number(b.scroll)||0),
                         percent:clamp(Number(b.percent)||0,0,100),zoom:clamp(Number(b.zoom)||1,.6,2.5),blob});
                 }
