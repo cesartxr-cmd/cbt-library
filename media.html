@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CBT Media Library V2.0</title>
+<title>CBT Media Library V2.1</title>
 <style>
 :root{color-scheme:dark;--bg:#10141b;--panel:#171d27;--line:#293443;--muted:#9baabf;--text:#e6ebf3;--accent:#69c5ec;--blue:#164668;--danger:#ec9b9b;--tile:220px;--ui-font-scale:1}
 [hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;height:100%;font:calc(14px * var(--ui-font-scale)) system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);border-radius:7px;background:#202936;padding:8px 11px}button{cursor:pointer;white-space:nowrap}button:hover:not(:disabled){background:#2c3b4e;border-color:#58758f}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{background:#19638a;border-color:#277ea7;color:#fff}.icon{min-width:35px;padding:7px 9px;font-size:calc(17px * var(--ui-font-scale));line-height:1.1}input[type=range]{padding:0;accent-color:var(--accent);width:93px}.muted{color:var(--muted)}.tiny{font-size:calc(12px * var(--ui-font-scale))}.danger{color:var(--danger)}.app{height:100%;display:flex;flex-direction:column;overflow:hidden}
@@ -185,14 +185,168 @@ button, select, input { background: #293438; }
     .media-shelf-row { min-height: 55px; padding: 6px; gap: 5px; }
 }
 
+
+/* V2.1 — barra de navegação compacta, com os ajustes de exibição reunidos. */
+.sidebar-toggle {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    padding: 7px;
+}
+.sidebar-toggle[aria-expanded="true"] {
+    color: #ffe0a8;
+    border-color: #ae915f;
+    background: #3e4437;
+}
+.side-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+#sidebarClose {
+    min-width: 27px;
+    padding: 3px 6px;
+    line-height: 1;
+    font-size: 1.15em;
+    background: transparent;
+}
+.content { container-type: inline-size; }
+.compact-top {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    min-height: 42px;
+    border-bottom: 1px solid var(--line);
+}
+.compact-top .heading {
+    flex: 0 1 32%;
+    min-width: 115px;
+    max-width: 400px;
+    display: block;
+    margin: 0;
+    overflow: hidden;
+}
+.heading-info { min-width: 0; }
+.compact-top .heading h1 {
+    font-size: 1em;
+    font-weight: 680;
+    line-height: 1.15;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.heading-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .72em;
+    line-height: 1.15;
+    overflow: hidden;
+}
+.compact-top .heading .subtitle,
+.compact-top .heading .breadcrumb {
+    margin: 2px 0 0;
+    font-size: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.compact-top .heading .subtitle { flex: 0 1 auto; }
+.compact-top .heading .breadcrumb { flex: 1 1 auto; min-width: 0; }
+.compact-top .filters {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 5px;
+    font-size: .85em;
+}
+.compact-top .filters .search {
+    flex: 1 1 130px;
+    min-width: 85px;
+    max-width: 230px;
+}
+.compact-top .filters input:not([type=range]):not([type=checkbox]),
+.compact-top .filters select {
+    padding: 5px 7px;
+    min-height: 31px;
+}
+.compact-top #kind { width: 116px; min-width: 85px; }
+.compact-top #sort { width: 102px; min-width: 80px; }
+.compact-top .subfolders-toggle {
+    margin: 0;
+    font-size: inherit;
+    display: flex;
+    gap: 3px;
+    white-space: nowrap;
+}
+.compact-top #includeSubfolders { margin: 0; }
+.compact-action {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    min-width: 31px;
+    height: 31px;
+    padding: 3px 6px;
+    line-height: 1;
+    font-size: 1.15em;
+    border-radius: 5px;
+}
+#shelfParent { padding: 3px 7px; }
+.display-options { flex: 0 0 auto; position: relative; }
+.display-options summary {
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid var(--line);
+    background: #293438;
+}
+.display-options summary::-webkit-details-marker { display: none; }
+.display-options summary:focus-visible { outline: 2px solid var(--accent); }
+.display-options[open] summary { color: #ffe0a8; border-color: #ae915f; }
+.display-options-popup {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 10;
+    width: min(225px, 85vw);
+    padding: 12px;
+    border: 1px solid #596565;
+    border-radius: 8px;
+    background: #20292c;
+    box-shadow: 0 7px 25px #0009;
+    display: grid;
+    gap: 8px;
+}
+.display-options-popup .zoom { margin: 0; }
+.display-options-popup .zoom input { width: 100%; min-width: 40px; }
+.display-options-popup select { max-width: 100%; width: 100%; }
+/* On compact windows allow a second line instead of hiding any controls. */
+@container (max-width: 820px) {
+    .compact-top { flex-wrap: wrap; gap: 5px; }
+    .compact-top .heading { flex: 1 1 120px; max-width: none; }
+    .compact-top .filters { flex: 1 1 100%; justify-content: flex-start; }
+    .compact-top .filters .search { max-width: none; }
+}
+@container (max-width: 470px) {
+    .compact-top .filters { flex-wrap: wrap; }
+    .compact-top .filters .search { flex: 1 1 100%; }
+    .compact-top #kind, .compact-top #sort { flex: 1 1 75px; width: auto; }
+    .compact-top .subfolders-toggle { flex: 0 0 auto; }
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo" aria-hidden="true">▧</div><div><b>CBT Media Library</b><small>V2.0 · Biblioteca de fotos e vídeos</small></div></div>
+ <button id="toggleSidebar" type="button" class="icon sidebar-toggle" title="Exibir ou ocultar painel lateral" aria-label="Exibir ou ocultar painel lateral" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.8 8h.4M5.8 12h.4M5.8 16h.4"/></svg></button>
+ <div class="brand"><div class="logo" aria-hidden="true">▧</div><div><b>CBT Media Library</b><small>V2.1 · Biblioteca de fotos e vídeos</small></div></div>
  <div class="tools">
- <button id="toggleSidebar" class="icon" title="Ocultar ou mostrar painel lateral" aria-label="Ocultar ou mostrar painel lateral" aria-expanded="true" aria-controls="sidebar">☰</button>
  <div class="font-zoom" role="group" aria-label="Zoom da fonte da interface">
   <button id="fontMinus" type="button" title="Diminuir a fonte da interface" aria-label="Diminuir a fonte da interface">A−</button>
   <button id="fontReset" type="button" title="Restaurar o tamanho original da fonte" aria-label="Restaurar o tamanho original da fonte">100%</button>
@@ -213,7 +367,7 @@ button, select, input { background: #293438; }
 <div id="progress" class="progress" hidden></div><div id="scanInfo" class="scan-panel" hidden role="status"><span id="scanText">Lendo OneDrive…</span><button id="scanStop">Cancelar leitura</button></div>
 <div class="main">
 <aside id="sidebar" class="sidebar">
- <div class="side-title">BIBLIOTECA</div>
+ <div class="side-panel-heading"><div class="side-title">BIBLIOTECA</div><button id="sidebarClose" type="button" class="icon" title="Ocultar painel lateral" aria-label="Ocultar painel lateral">×</button></div>
  <div id="builtins"></div>
  <div class="side-sep"></div>
  <div class="tree-header"><div class="side-title" id="physicalTitle">PASTAS REAIS</div><button class="tree-tool" id="expandDisk" title="Expandir ou recolher as pastas reais" aria-label="Expandir ou recolher as pastas reais">▸</button></div>
@@ -226,15 +380,50 @@ button, select, input { background: #293438; }
  <div id="folderLabel" class="folder-label muted tiny">Nenhuma pasta aberta</div>
 </aside>
 <main class="content">
- <div class="top"><div class="heading"><div><h1 id="heading">Todas as mídias</h1><div class="subtitle" id="summary">Abra a pasta raiz para começar.</div><div class="breadcrumb" id="breadcrumb" hidden></div></div><button id="slideshow" title="Apresentação automática de fotos" disabled>▶ Apresentação</button></div>
- <div class="filters">
- <button id="shelfParent" title="Estante superior" aria-label="Estante superior" hidden>↑ Voltar</button>
- <input class="search" id="search" type="search" placeholder="Pesquisar nome ou pasta..." aria-label="Pesquisar">
- <select id="kind" aria-label="Tipo de mídia"><option value="all">Fotos e vídeos</option><option value="photo">Somente fotos</option><option value="video">Somente vídeos</option></select>
- <select id="sort" aria-label="Ordenação"><option value="name">Nome A–Z</option><option value="recent">Mais recentes</option><option value="old">Mais antigos</option><option value="size">Maior tamanho</option><option value="folder">Por pasta</option></select>
- <label class="subfolders-toggle" id="subfoldersWrap" hidden><input type="checkbox" id="includeSubfolders" checked> Incluir subpastas</label><button id="selectAll" title="Selecionar todos os resultados" disabled>Selecionar tudo</button>
- <select id="thumbFit" title="Apresentação das miniaturas" aria-label="Apresentação das miniaturas"><option value="contain">Imagem inteira</option><option value="cover">Preencher</option></select><label class="zoom" title="Tamanho das miniaturas">▦ <input id="zoom" type="range" min="135" max="360" step="15" value="220" aria-label="Tamanho das miniaturas"> ▦</label>
- </div></div>
+ <div class="top compact-top">
+    <button id="shelfParent" class="icon compact-action" title="Voltar à estante superior" aria-label="Voltar à estante superior" hidden>↑</button>
+    <div class="heading">
+        <div class="heading-info">
+            <h1 id="heading">Todas as mídias</h1>
+            <div class="heading-meta">
+                <span class="subtitle" id="summary">Abra a pasta raiz para começar.</span>
+                <span class="breadcrumb" id="breadcrumb" hidden></span>
+            </div>
+        </div>
+    </div>
+    <div class="filters">
+        <input class="search" id="search" type="search" placeholder="Buscar mídia..." aria-label="Pesquisar nome ou pasta">
+        <select id="kind" title="Tipo de mídia" aria-label="Tipo de mídia">
+            <option value="all">Fotos e vídeos</option>
+            <option value="photo">Fotos</option>
+            <option value="video">Vídeos</option>
+        </select>
+        <select id="sort" title="Ordenação" aria-label="Ordenação">
+            <option value="name">Nome A–Z</option>
+            <option value="recent">Recentes</option>
+            <option value="old">Antigos</option>
+            <option value="size">Tamanho</option>
+            <option value="folder">Por pasta</option>
+        </select>
+        <label class="subfolders-toggle" id="subfoldersWrap" title="Incluir mídias das subpastas" hidden><input type="checkbox" id="includeSubfolders" checked> <span>Subpastas</span></label>
+        <button id="selectAll" class="icon compact-action" title="Selecionar todos os resultados" aria-label="Selecionar todos os resultados" disabled>☑</button>
+        <button id="slideshow" class="icon compact-action" title="Apresentação automática de fotos" aria-label="Apresentação automática de fotos" disabled>▶</button>
+        <details id="displayOptions" class="display-options">
+            <summary class="icon compact-action" title="Zoom e enquadramento das miniaturas" aria-label="Zoom e enquadramento das miniaturas">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#293438"/><circle cx="15" cy="12" r="2" fill="#293438"/><circle cx="10" cy="18" r="2" fill="#293438"/></svg>
+            </summary>
+            <div class="display-options-popup">
+                <label for="thumbFit">Enquadramento</label>
+                <select id="thumbFit" title="Apresentação das miniaturas" aria-label="Apresentação das miniaturas">
+                    <option value="contain">Imagem inteira</option>
+                    <option value="cover">Preencher</option>
+                </select>
+                <label for="zoom">Tamanho das miniaturas</label>
+                <div class="zoom">▦ <input id="zoom" type="range" min="135" max="360" step="15" value="220" aria-label="Tamanho das miniaturas"> ▦</div>
+            </div>
+        </details>
+    </div>
+ </div>
  <div class="selection" id="selection" hidden><strong id="selectedCount"></strong><button id="addTo" class="primary">Adicionar a pasta</button><button id="removeFrom" hidden>Retirar desta pasta</button><button id="favMany">★ Favoritar</button><button id="clearSelection">Limpar seleção</button></div>
  <div id="pager" class="pager" hidden><button id="pagePrev">‹</button><span id="pageInfo"></span><button id="pageNext">›</button></div><div class="gallery-wrap" id="scrollArea"><section id="mediaShelves" aria-label="Estantes" hidden></section><div id="gallery" class="gallery"></div><div id="empty" class="empty"></div></div>
 </main></div>
@@ -253,7 +442,7 @@ button, select, input { background: #293438; }
 <div id="odBrowseArea" hidden><div class="tree-header"><button id="odUp" title="Pasta superior">↑</button><div id="odPath"></div></div><div id="odFolders"></div><div class="dialog-actions"><button id="odLast" disabled>Última raiz</button><button id="odUse" class="primary" disabled>Usar esta pasta como raiz</button></div></div>
 <div class="dialog-actions"><button id="odCancelScan" hidden>Cancelar leitura</button><button data-close="cloudDialog">Fechar</button></div></dialog>
 <dialog id="helpDialog"><h2>Ajuda · CBT Media Library</h2><div class="help-body">
-<h3>Visão de estantes (V2.0)</h3><p>Ao abrir uma raiz, a visão geral mostra as pastas reais e as pastas do catálogo que contêm mídias. Cada estante exibe até quatro miniaturas. Clique em uma estante para abrir suas mídias e subestantes, sem limite de níveis na navegação. O botão ↑ volta à estante superior; o ícone de estantes retorna à visão geral. Mídias diretamente na raiz aparecem em Sem pasta. Use Incluir subpastas para exibir também os arquivos descendentes; pastas vazias permanecem acessíveis na árvore lateral. A pesquisa e o filtro de tipo se aplicam às estantes e às mídias.</p>
+<h3>Visão de estantes (V2.1)</h3><p>O botão com o ícone de painel, à esquerda do nome da biblioteca, exibe ou oculta a navegação lateral. O × no próprio painel também o fecha. Os controles acima das estantes formam uma barra compacta; o ícone de ajustes abre o enquadramento e o zoom das miniaturas. Passe o mouse sobre o título para ver o caminho completo da pasta.</p><p>Ao abrir uma raiz, a visão geral mostra as pastas reais e as pastas do catálogo que contêm mídias. Cada estante exibe até quatro miniaturas. Clique em uma estante para abrir suas mídias e subestantes, sem limite de níveis na navegação. O botão ↑ volta à estante superior; o ícone de estantes retorna à visão geral. Mídias diretamente na raiz aparecem em Sem pasta. Use Incluir subpastas para exibir também os arquivos descendentes; pastas vazias permanecem acessíveis na árvore lateral. A pesquisa e o filtro de tipo se aplicam às estantes e às mídias.</p>
 <h3>1. Estrutura portátil (OneDrive ou disco local)</h3><p>Abra o HTML diretamente no Chrome ou Edge. Guarde a ferramenta no mesmo diretório raiz que contém Fotos, Videos e CBT_media_catalog.json. Clique em Abrir raiz e selecione esse diretório, nunca uma subpasta isolada se quiser usar toda a biblioteca.</p><pre style="background:#101720;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:calc(12px * var(--ui-font-scale))">Biblioteca de mídias/
 ├── CBT_Media_Library_V2_0.html
 ├── CBT_media_catalog.json
@@ -502,7 +691,7 @@ $('shelfOverview').onclick=()=>switchView('shelves');
 $('shelfParent').onclick=shelfBack;
 let pageIndex=0,pageKey='',PAGE_SIZE=120;
 
-function render(){renderSidebar();const names={shelves:'Minhas estantes',all:'Acervo completo',photo:'Fotos',video:'Vídeos',fav:'Favoritos',unassigned:'Sem classificação'},a=album(),disk=diskView();$('heading').textContent=a?.name||(disk!==null?(disk?baseName(disk):'Sem pasta'):names[current])||names.all;$('breadcrumb').hidden=!a&&disk===null;$('breadcrumb').textContent=a?'Catálogo / '+folderCrumb(a.id):disk!==null?'Raiz / '+disk.replaceAll('/',' / '):'';$('subfoldersWrap').hidden=(!a&&disk===null)||disk==='';$('shelfOverview').setAttribute('aria-pressed',String(current==='shelves'));$('shelfParent').hidden=current==='shelves';visible=getVisible();const valid=new Set(visible.map(i=>i.path));selected=new Set([...selected].filter(p=>valid.has(p)));const n=visible.length;const key=[current,$('search').value,$('kind').value,$('sort').value,includeChildren()].join('|');if(key!==pageKey){pageIndex=0;pageKey=key}pageIndex=Math.max(0,Math.min(pageIndex,Math.ceil(n/PAGE_SIZE)-1));const pageStart=pageIndex*PAGE_SIZE;$('pager').hidden=n<=PAGE_SIZE;$('pagePrev').disabled=pageIndex===0;$('pageNext').disabled=pageStart+PAGE_SIZE>=n;$('pageInfo').textContent=(pageStart+1)+'–'+Math.min(n,pageStart+PAGE_SIZE)+' de '+n; $('summary').textContent=opened?n+' mídia'+(n===1?'':'s')+' · '+visible.filter(i=>i.kind==='photo').length+' fotos · '+visible.filter(i=>i.kind==='video').length+' vídeos':'Abra uma pasta para começar.';$('slideshow').disabled=!visible.some(i=>i.kind==='photo');$('selectAll').disabled=busy||!n;releaseThumbs();const epoch=thumbEpoch;const gallery=$('gallery');gallery.replaceChildren();const empty=$('empty');empty.replaceChildren();
+function render(){renderSidebar();const names={shelves:'Minhas estantes',all:'Acervo completo',photo:'Fotos',video:'Vídeos',fav:'Favoritos',unassigned:'Sem classificação'},a=album(),disk=diskView();$('heading').textContent=a?.name||(disk!==null?(disk?baseName(disk):'Sem pasta'):names[current])||names.all;$('breadcrumb').hidden=!a&&disk===null;$('breadcrumb').textContent=a?'Catálogo / '+folderCrumb(a.id):disk!==null?'Raiz / '+disk.replaceAll('/',' / '):'';$('heading').title=$('breadcrumb').textContent||$('heading').textContent;$('breadcrumb').title=$('breadcrumb').textContent;$('subfoldersWrap').hidden=(!a&&disk===null)||disk==='';$('shelfOverview').setAttribute('aria-pressed',String(current==='shelves'));$('shelfParent').hidden=current==='shelves';visible=getVisible();const valid=new Set(visible.map(i=>i.path));selected=new Set([...selected].filter(p=>valid.has(p)));const n=visible.length;const key=[current,$('search').value,$('kind').value,$('sort').value,includeChildren()].join('|');if(key!==pageKey){pageIndex=0;pageKey=key}pageIndex=Math.max(0,Math.min(pageIndex,Math.ceil(n/PAGE_SIZE)-1));const pageStart=pageIndex*PAGE_SIZE;$('pager').hidden=n<=PAGE_SIZE;$('pagePrev').disabled=pageIndex===0;$('pageNext').disabled=pageStart+PAGE_SIZE>=n;$('pageInfo').textContent=(pageStart+1)+'–'+Math.min(n,pageStart+PAGE_SIZE)+' de '+n; $('summary').textContent=opened?n+' mídia'+(n===1?'':'s')+' · '+visible.filter(i=>i.kind==='photo').length+' fotos · '+visible.filter(i=>i.kind==='video').length+' vídeos':'Abra uma pasta para começar.';$('summary').title=$('summary').textContent;$('slideshow').disabled=!visible.some(i=>i.kind==='photo');$('selectAll').disabled=busy||!n;releaseThumbs();const epoch=thumbEpoch;const gallery=$('gallery');gallery.replaceChildren();const empty=$('empty');empty.replaceChildren();
 observer='IntersectionObserver'in window?new IntersectionObserver((entries,activeObserver)=>{if(epoch!==thumbEpoch)return;for(const ent of entries)if(ent.isIntersecting){activeObserver.unobserve(ent.target);const i=byPath.get(ent.target.dataset.path);if(i)thumbnail(i,ent.target,epoch)}},{root:$('scrollArea'),rootMargin:'200px'}):null;
 const shelfCount=opened?renderMediaShelves(epoch):0;
 if(!opened){$('mediaShelves').replaceChildren();$('mediaShelves').hidden=true;}
@@ -513,6 +702,7 @@ if(current==='shelves'){
     if(shelfCount)return;
 }
 if(shelfCount&&current!=='shelves')$('summary').textContent+=' · '+shelfCount+(shelfCount===1?' subestante':' subestantes');
+$('summary').title=$('summary').textContent;
 if(!n&&shelfCount){renderSelection();return;}
 
 if(!n){const box=make('div','empty-inner');box.append(make('div','empty-icon',opened?'▦':'▧'),make('h2','',!opened?'Sua biblioteca de mídia':items.length?'Nenhuma mídia nesta visualização':'Nenhuma foto ou vídeo encontrado'),make('p','',!opened?'Abra a pasta onde estão suas fotos e vídeos. As pastas reais serão apresentadas automaticamente, e você poderá criar pastas no catálogo.':items.length?'Altere os filtros, inclua subpastas ou adicione mídias a uma pasta do catálogo.':'Escolha outra pasta ou acrescente arquivos de mídia à pasta atual.'));if(!opened){const b=make('button','primary','📁 Abrir raiz');b.onclick=openFolder;box.append(b);const cloud=make('button','','☁ OneDrive');cloud.onclick=odOpen;box.append(cloud);const last=make('button','','Reabrir última pasta');last.onclick=reopenLast;box.append(last);const fallback=make('button','','Selecionar pasta (alternativo)');fallback.onclick=()=>$('folderInput').click();box.append(fallback)}empty.append(box);renderSelection();return}
@@ -759,8 +949,35 @@ $('fontMinus').onclick=()=>setUIFontPercent(uiFontPercent-UI_FONT_STEP);
 $('fontPlus').onclick=()=>setUIFontPercent(uiFontPercent+UI_FONT_STEP);
 $('fontReset').onclick=()=>setUIFontPercent(100);
 initUIFont();
-function setSidebarHidden(hide){$('sidebar').classList.toggle('hidden',hide);$('toggleSidebar').setAttribute('aria-expanded',String(!hide));$('toggleSidebar').classList.toggle('toolbar-active',!hide);try{localStorage.setItem('CBTMediaSidebarHidden',hide?'1':'0')}catch{}}
-$('toggleSidebar').onclick=()=>setSidebarHidden(!$('sidebar').classList.contains('hidden'));
+function setSidebarHidden(hide) {
+    const sidebar = $('sidebar');
+    const toggle = $('toggleSidebar');
+    sidebar.hidden = hide;
+    sidebar.classList.toggle('hidden', hide);
+    toggle.setAttribute('aria-expanded', String(!hide));
+    toggle.classList.toggle('toolbar-active', !hide);
+    const label = hide ? 'Exibir painel lateral' : 'Ocultar painel lateral';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    try { localStorage.setItem('CBTMediaSidebarHidden', hide ? '1' : '0'); } catch {}
+}
+$('toggleSidebar').onclick = () => setSidebarHidden(!$('sidebar').hidden);
+$('sidebarClose').onclick = () => {
+    setSidebarHidden(true);
+    $('toggleSidebar').focus();
+};
+const displayOptions = $('displayOptions');
+document.addEventListener('click', event => {
+    if (displayOptions.open && !displayOptions.contains(event.target))
+        displayOptions.open = false;
+});
+displayOptions.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && displayOptions.open) {
+        event.stopPropagation();
+        displayOptions.open = false;
+        displayOptions.querySelector('summary').focus();
+    }
+});
 $('fullscreen').onclick=()=>full();$('viewerFull').onclick=()=>full($('viewer'));$('help').onclick=()=>$('helpDialog').showModal();
 function toggleTree(ids){const collapse=ids.some(id=>expanded.has(id));for(const id of ids)collapse?expanded.delete(id):expanded.add(id);renderSidebar()}
 $('expandDisk').onclick=()=>toggleTree([...diskDirs].map(p=>'disk:'+p));$('expandVirtual').onclick=()=>toggleTree(catalog.folders.map(f=>f.id));
